@@ -128,6 +128,43 @@
     .thumb::after { content: ""; position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: rgba(31,26,23,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.2'/%3E%3Cpath d='M10.2 10.2 13.5 13.5'/%3E%3C/svg%3E") center / 10px no-repeat; pointer-events: none; }
     .thumb:hover::after { display: none; }
   }
+  /* 먹고 싶은 케이크 담기·공유 */
+  .like { flex: none; align-self: center; width: 34px; height: 34px; margin-left: -4px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; color: #b9aea4; transition: color .15s, transform .15s; }
+  .like svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .like:hover { color: var(--red); }
+  .like[aria-pressed="true"] { color: var(--red); }
+  .like[aria-pressed="true"] svg { fill: currentColor; }
+  .like.pop { transform: scale(1.25); }
+  .like:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+  .pick-bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 16px; background: var(--ink); color: #fff; border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,.22); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .pick-bar[hidden] { display: none; }
+  .pick-bar .cnt { margin-right: 6px; }
+  .pick-bar .cnt b { color: #ffb4b9; }
+  .pick-bar button { border: 0; border-radius: 999px; padding: 9px 14px; font: inherit; cursor: pointer; background: rgba(255,255,255,.14); color: #fff; }
+  .pick-bar button.share { background: var(--red); }
+  .pick-sheet { width: min(520px, calc(100vw - 24px)); max-height: min(80vh, 720px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .pick-sheet::backdrop { background: rgba(31,26,23,.45); }
+  .pick-sheet .hd { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+  .pick-sheet .hd h3 { margin: 0; font-size: 18px; }
+  .pick-sheet .x { border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 6px; }
+  .pick-sheet .bd { padding: 4px 20px; overflow-y: auto; max-height: calc(min(80vh, 720px) - 140px); }
+  .pick-sheet .bd .items { border-top: 0; }
+  .pick-sheet .ft { display: flex; gap: 8px; padding: 12px 20px 18px; border-top: 1px solid var(--line); }
+  .pick-sheet .ft .btn { min-width: 0; cursor: pointer; font-family: inherit; }
+  .pick-sheet .ft .btn:disabled { opacity: .4; cursor: default; }
+  .pick-empty { color: var(--muted); font-size: 14px; padding: 24px 0; text-align: center; }
+  .shared { background: var(--paper); border: 2px solid var(--red); border-radius: var(--radius); padding: 20px 22px; margin: 0 0 28px; }
+  .shared h3 { margin: 0 0 4px; font-size: 19px; }
+  .shared .sub { margin: 0 0 12px; font-size: 14px; }
+  .shared .actions { margin-top: 14px; }
+  .shared .actions .btn { cursor: pointer; font-family: inherit; }
+  .items .nm small.venue-of { color: var(--red); font-weight: 600; }
+  .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .toast.on { opacity: 1; }
+  @media (max-width: 560px) {
+    .pick-sheet { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 85vh; }
+    .pick-bar { bottom: 12px; }
+  }
   .items .pr { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
   .items .pr.na { color: var(--muted); font-weight: 500; font-size: 13px; }
   .limited { display: inline-block; font-size: 11px; font-weight: 700; color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
@@ -214,6 +251,7 @@
 <main class="wrap">
 
   <section id="list">
+    <div id="shared"></div>
     <h2>케이크 목록</h2>
     <p class="sub">얼리버드 할인이 진행 중이면 정상가 아래에 할인가를 함께 표시합니다. '최대' 할인은 가장 높은 할인율을 적용한 가격입니다.</p>
 
@@ -250,6 +288,18 @@
   </section>
 
 </main>
+
+<div class="pick-bar" id="pickBar" hidden>
+  <span class="cnt">담은 케이크 <b id="pickCnt">0</b></span>
+  <button type="button" id="pickOpen">보기</button>
+  <button type="button" class="share" id="pickShare">공유하기</button>
+</div>
+<dialog class="pick-sheet" id="pickSheet" aria-labelledby="pickTitle">
+  <div class="hd"><h3 id="pickTitle">먹고 싶은 케이크</h3><button type="button" class="x" id="pickClose" aria-label="닫기">×</button></div>
+  <div class="bd" id="pickList"></div>
+  <div class="ft"><button type="button" class="btn" id="pickClear">모두 비우기</button><button type="button" class="btn primary" id="pickShare2">공유하기</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <footer>
   <div class="wrap" id="source">
@@ -727,6 +777,92 @@ function earlyHTML(v) {
 }
 
 
+// 먹고 싶은 케이크 담기·공유 — 매장+메뉴 이름으로 짧은 ID를 만들어 주소(?pick=)에 담음
+const PICK_MAX = 10;
+const HEART = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z'/></svg>";
+const idOf = (v, i) => { let h = 2166136261; for (const c of v.name + "|" + i.n) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); };
+const BY_ID = new Map(VENUES.flatMap(v => v.items.map(i => [idOf(v, i), { v, i }])));
+let picks = [];
+try { picks = JSON.parse(localStorage.getItem("cakePicks") || "[]").filter(id => BY_ID.has(id)); } catch (e) { picks = []; }
+const savePicks = () => { try { localStorage.setItem("cakePicks", JSON.stringify(picks)); } catch (e) {} };
+const likeLabel = (id, on) => `${BY_ID.get(id).i.n} ${on ? "담기 취소" : "먹고 싶은 케이크로 담기"}`;
+function likeHTML(v, i) {
+  const id = idOf(v, i), on = picks.includes(id);
+  return `<button type="button" class="like" data-id="${id}" aria-pressed="${on}" aria-label="${esc(likeLabel(id, on))}">${HEART}</button>`;
+}
+function pickRows(ids) {
+  return `<ul class="items">${ids.map(id => { const { v, i } = BY_ID.get(id); return `<li>
+    ${thumbHTML(i)}
+    <div class="nm">${esc(i.n)}<small class="venue-of">${esc(v.name)}</small>${i.d ? `<small>${esc(i.d)}</small>` : ""}</div>
+    ${priceHTML(v, i)}
+    ${likeHTML(v, i)}
+  </li>`; }).join("")}</ul>`;
+}
+function toast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove("on"), 2200);
+}
+function syncLikes(id) {
+  const on = picks.includes(id);
+  document.querySelectorAll(`.like[data-id="${id}"]`).forEach(b => { b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", likeLabel(id, on)); });
+}
+function togglePick(id, btn) {
+  const at = picks.indexOf(id);
+  if (at >= 0) picks.splice(at, 1);
+  else if (picks.length >= PICK_MAX) { toast(`케이크는 ${PICK_MAX}개까지 담을 수 있어요`); return; }
+  else { picks.push(id); btn.classList.add("pop"); setTimeout(() => btn.classList.remove("pop"), 180); }
+  savePicks(); syncLikes(id); updatePickBar();
+  if (sheet.open) renderSheet();
+}
+function updatePickBar() {
+  document.getElementById("pickCnt").textContent = picks.length;
+  document.getElementById("pickBar").hidden = picks.length === 0;
+}
+function renderSheet() {
+  document.getElementById("pickList").innerHTML = picks.length ? pickRows(picks) : `<p class="pick-empty">아직 담은 케이크가 없어요. 케이크 옆 하트를 눌러 담아 보세요.</p>`;
+  document.getElementById("pickShare2").disabled = document.getElementById("pickClear").disabled = picks.length === 0;
+}
+const shareUrl = ids => `${location.origin}${location.pathname}?pick=${ids.join(".")}`;
+async function sharePicks() {
+  if (!picks.length) return;
+  const url = shareUrl(picks);
+  const text = `내가 먹고 싶은 크리스마스 케이크 ${picks.length}개 🎄 어떤 게 좋을지 골라 줘!`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "먹고 싶은 크리스마스 케이크", text, url }); return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("공유 링크를 복사했어요"); }
+  catch (e) { prompt("아래 링크를 복사해 공유하세요", url); }
+}
+// 공유받은 링크로 들어온 경우: 받은 케이크 목록을 맨 위에 표시
+function renderShared() {
+  const box = document.getElementById("shared");
+  const ids = (new URLSearchParams(location.search).get("pick") || "").split(".").filter(id => BY_ID.has(id)).slice(0, PICK_MAX);
+  if (!ids.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="shared">
+    <h3>친구가 먹고 싶은 케이크 ${ids.length}개</h3>
+    <p class="sub">마음에 드는 케이크에 하트를 눌러 내 목록에 담고, 다시 공유해 보세요.</p>
+    ${pickRows(ids)}
+    <div class="actions"><button type="button" class="btn" id="sharedClose">닫고 전체 케이크 보기</button></div>
+  </div>`;
+  document.getElementById("sharedClose").addEventListener("click", () => { history.replaceState(null, "", location.pathname); renderShared(); });
+}
+const sheet = document.getElementById("pickSheet");
+document.addEventListener("click", e => {
+  const b = e.target.closest(".like");
+  if (b) { e.preventDefault(); togglePick(b.dataset.id, b); }
+});
+document.getElementById("pickOpen").addEventListener("click", () => { renderSheet(); sheet.showModal(); });
+document.getElementById("pickClose").addEventListener("click", () => sheet.close());
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+document.getElementById("pickShare").addEventListener("click", sharePicks);
+document.getElementById("pickShare2").addEventListener("click", sharePicks);
+document.getElementById("pickClear").addEventListener("click", () => {
+  if (!confirm("담은 케이크를 모두 비울까요?")) return;
+  const old = picks; picks = []; savePicks();
+  old.forEach(syncLikes); updatePickBar(); renderSheet();
+});
+
 // 목록
 const state = { cat: "all", q: "", early: false, lo: 0, hi: 0 };
 
@@ -757,6 +893,7 @@ function render() {
           ${thumbHTML(i)}
           <div class="nm">${esc(i.n)}${i.lim ? `<span class="limited">${esc(i.lim)}</span>` : ""}${i.d || i.note ? `<small>${esc([i.d, i.note].filter(Boolean).join(" · "))}</small>` : ""}</div>
           ${priceHTML(v, i)}
+          ${likeHTML(v, i)}
         </li>`).join("")}
       </ul>
       ${v.items.length > MENU_LIMIT ? `<button type="button" class="more-btn" data-venue="${esc(v.name)}" aria-expanded="${openVenues.has(v.name)}">${openVenues.has(v.name) ? "메뉴 접기" : `메뉴 ${v.items.length - MENU_LIMIT}개 더 보기`}</button>` : ""}
@@ -825,6 +962,8 @@ document.getElementById("pfReset").addEventListener("click", () => { pfMin.value
 syncPrice(pfMax);
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
 render();
+renderShared();
+updatePickBar();
 </script>
 </body>
 </html>
