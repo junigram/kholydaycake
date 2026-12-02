@@ -144,9 +144,9 @@
   .pick-bar button.share { background: var(--red); }
   .pick-sheet { width: min(520px, calc(100vw - 24px)); max-height: min(80vh, 720px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
   .pick-sheet::backdrop { background: rgba(31,26,23,.45); }
-  .img-sheet .hd, .pick-sheet .hd { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
-  .img-sheet .hd h3, .pick-sheet .hd h3 { margin: 0; font-size: 18px; }
-  .img-sheet .x, .pick-sheet .x { border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 6px; }
+  .pick-sheet .hd { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+  .pick-sheet .hd h3 { margin: 0; font-size: 18px; }
+  .pick-sheet .x { border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 6px; }
   .pick-sheet .bd { padding: 4px 20px; overflow-y: auto; max-height: calc(min(80vh, 720px) - 140px); }
   .pick-sheet .bd .items { border-top: 0; }
   .pick-sheet .ft { display: flex; gap: 8px; padding: 12px 20px 18px; border-top: 1px solid var(--line); }
@@ -182,18 +182,6 @@
   @keyframes hl { 0%, 30% { background: #ffe3e5; } 100% { background: transparent; } }
   .shared .actions .btn { cursor: pointer; font-family: inherit; }
   .items .nm small.venue-of { color: var(--red); font-weight: 600; }
-  .img-sheet { width: min(480px, calc(100vw - 24px)); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
-  .img-sheet::backdrop { background: rgba(31,26,23,.55); }
-  .img-sheet .bd { padding: 14px 20px; max-height: calc(100vh - 220px); overflow-y: auto; text-align: center; }
-  .img-sheet .bd img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
-  .img-sheet .bd .wait { padding: 60px 0; color: var(--muted); font-size: 14px; }
-  .img-sheet .hint { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
-  .img-sheet .ft { display: flex; gap: 8px; padding: 12px 20px 18px; border-top: 1px solid var(--line); }
-  .img-sheet .ft .btn { min-width: 0; cursor: pointer; font-family: inherit; }
-  .img-sheet .ft .btn[hidden] { display: none; }
-  @media (max-width: 560px) {
-    .img-sheet { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; }
-  }
   .toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .toast.on { opacity: 1; }
   @media (max-width: 560px) {
@@ -336,12 +324,7 @@
 <dialog class="pick-sheet" id="pickSheet" aria-labelledby="pickTitle">
   <div class="hd"><h3 id="pickTitle">먹고 싶은 케이크</h3><button type="button" class="x" id="pickClose" aria-label="닫기">×</button></div>
   <div class="bd" id="pickList"></div>
-  <div class="ft"><button type="button" class="btn" id="pickClear">모두 비우기</button><button type="button" class="btn" id="pickImg">이미지로 공유</button><button type="button" class="btn primary" id="pickShare2">링크 공유</button></div>
-</dialog>
-<dialog class="img-sheet" id="imgSheet" aria-labelledby="imgTitle">
-  <div class="hd"><h3 id="imgTitle">공유 이미지</h3><button type="button" class="x" id="imgClose" aria-label="닫기">×</button></div>
-  <div class="bd" id="imgBody"></div>
-  <div class="ft"><a class="btn" id="imgSave" download="christmas-cakes.png">이미지 저장</a><button type="button" class="btn primary" id="imgShare" hidden>공유하기</button></div>
+  <div class="ft"><button type="button" class="btn" id="pickClear">모두 비우기</button><button type="button" class="btn primary" id="pickShare2">공유하기</button></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -864,7 +847,7 @@ function updatePickBar() {
 }
 function renderSheet() {
   document.getElementById("pickList").innerHTML = picks.length ? pickRows(picks) : `<p class="pick-empty">아직 담은 케이크가 없어요. 케이크 옆 하트를 눌러 담아 보세요.</p>`;
-  document.getElementById("pickShare2").disabled = document.getElementById("pickClear").disabled = document.getElementById("pickImg").disabled = picks.length === 0;
+  document.getElementById("pickShare2").disabled = document.getElementById("pickClear").disabled = picks.length === 0;
 }
 const shareUrl = ids => `${location.origin}${location.pathname}?pick=${ids.join(".")}`;
 async function sharePicks() {
@@ -937,138 +920,6 @@ document.getElementById("pickClear").addEventListener("click", () => {
   if (!confirm("담은 케이크를 모두 비울까요?")) return;
   const old = picks; picks = []; savePicks();
   old.forEach(syncLikes); updatePickBar(); renderSheet();
-});
-
-// 이미지로 공유 — 담은 케이크를 번호 붙인 카드 이미지(PNG)로 만들어 저장하거나 공유
-// 호텔 사이트 사진은 캔버스에 바로 그릴 수 없어(CORS) 같은 도메인의 /img 중계(worker.js)를 거쳐 받음. 실패하면 사진 자리를 비워 둠
-function loadImg(src) {
-  return new Promise(res => {
-    const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
-    im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
-  });
-}
-async function cakeImg(url) {
-  return (await loadImg(`/img?u=${encodeURIComponent(url)}`)) || (await loadImg(url));
-}
-function fitText(ctx, text, maxW) {
-  if (ctx.measureText(text).width <= maxW) return text;
-  let t = text;
-  while (t.length > 1 && ctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
-  return t + "…";
-}
-function wrapText(ctx, text, maxW, maxLines) {
-  const words = text.split(" "), lines = [];
-  let cur = "";
-  for (const w of words) {
-    const t = cur ? cur + " " + w : w;
-    if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
-  }
-  if (cur) lines.push(cur);
-  if (lines.length > maxLines) { lines.length = maxLines; lines[maxLines - 1] = fitText(ctx, lines[maxLines - 1] + "…", maxW); }
-  return lines.map(l => fitText(ctx, l, maxW));
-}
-function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-async function buildShareImage(ids) {
-  const FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
-  const W = 1080, PAD = 56, GAP = 28, cols = ids.length === 1 ? 1 : 2;
-  const cw = (W - PAD * 2 - GAP * (cols - 1)) / cols, ph = cols === 1 ? 640 : cw, th = 196;
-  const rows = Math.ceil(ids.length / cols), HEAD = 230, FOOT = 120;
-  const H = HEAD + rows * (ph + th) + (rows - 1) * GAP + FOOT;
-  const items = ids.map(id => BY_ID.get(id));
-  const allText = "고민 중인 크리스마스 케이크 어떤 게 제일 나을까요? 번호로 골라 주세요 holidaycakes.kr 가격 미공개 원~" + items.map(({ v, i }) => i.n + v.name).join("");
-  try { await Promise.all([700, 600, 500].map(w => document.fonts.load(`${w} 40px "Pretendard Variable"`, allText))); } catch (e) {}
-  const imgs = await Promise.all(items.map(({ i }) => i.img ? cakeImg(i.img) : null));
-
-  const c = document.createElement("canvas"); c.width = W; c.height = H;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#f7f3ec"; ctx.fillRect(0, 0, W, H);
-  ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#b3262f"; ctx.font = `700 26px ${FONT}`; ctx.fillText("CHRISTMAS CAKE 2026", PAD, 92);
-  ctx.fillStyle = "#1f1a17"; ctx.font = `800 58px ${FONT}`; ctx.fillText(`고민 중인 크리스마스 케이크 ${ids.length}개`, PAD, 162);
-  ctx.fillStyle = "#6b625b"; ctx.font = `500 30px ${FONT}`; ctx.fillText("어떤 게 제일 나을까요? 번호로 골라 주세요", PAD, 208);
-
-  items.forEach(({ v, i }, k) => {
-    const x = PAD + (k % cols) * (cw + GAP), y = HEAD + Math.floor(k / cols) * (ph + th + GAP);
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,.08)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
-    rrect(ctx, x, y, cw, ph + th, 22); ctx.fillStyle = "#fff"; ctx.fill();
-    ctx.restore();
-    // 사진
-    ctx.save(); rrect(ctx, x, y, cw, ph + th, 22); ctx.clip();
-    ctx.fillStyle = "#ece5db"; ctx.fillRect(x, y, cw, ph);
-    const im = imgs[k];
-    if (im) {
-      let sx, sy, sw, sh;
-      if (i.crop) {
-        const [cx, cy, cs, CW] = i.crop, f = im.naturalWidth / CW;
-        sx = cx * f; sy = cy * f; sw = sh = cs * f;
-      } else { sw = im.naturalWidth; sh = im.naturalHeight; sx = 0; sy = 0; }
-      // 사진 영역 비율에 맞춰 가운데를 채움
-      const r = cw / ph;
-      if (sw / sh > r) { const nw = sh * r; sx += (sw - nw) / 2; sw = nw; } else { const nh = sw / r; sy += (sh - nh) / 2; sh = nh; }
-      ctx.drawImage(im, sx, sy, sw, sh, x, y, cw, ph);
-    } else {
-      ctx.fillStyle = "#a39a91"; ctx.font = `500 28px ${FONT}`; ctx.textAlign = "center";
-      ctx.fillText("사진 없음", x + cw / 2, y + ph / 2 + 10); ctx.textAlign = "left";
-    }
-    ctx.restore();
-    // 번호
-    ctx.beginPath(); ctx.arc(x + 46, y + 46, 30, 0, Math.PI * 2); ctx.fillStyle = "#b3262f"; ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.font = `800 32px ${FONT}`; ctx.textAlign = "center"; ctx.fillText(String(k + 1), x + 46, y + 57); ctx.textAlign = "left";
-    // 글
-    const tx = x + 26, tw = cw - 52;
-    let ty = y + ph + 50;
-    ctx.fillStyle = "#1f1a17"; ctx.font = `700 34px ${FONT}`;
-    const nameLines = wrapText(ctx, i.n, tw, 2);
-    nameLines.forEach((l, n) => ctx.fillText(l, tx, ty + n * 42));
-    ty += nameLines.length * 42;
-    ctx.fillStyle = "#b3262f"; ctx.font = `600 25px ${FONT}`; ctx.fillText(fitText(ctx, v.name, tw), tx, ty + 2);
-    const ep = effPrice(v, i), tail = i.from || i.to ? "~" : "";
-    const py = y + ph + th - 28;
-    if (ep == null) { ctx.fillStyle = "#6b625b"; ctx.font = `600 30px ${FONT}`; ctx.fillText("가격 미공개", tx, py); }
-    else {
-      ctx.fillStyle = ep < i.p ? "#b3262f" : "#1f1a17"; ctx.font = `800 36px ${FONT}`;
-      const t = won(ep) + tail; ctx.fillText(t, tx, py);
-      if (ep < i.p) {
-        const w0 = ctx.measureText(t).width + 14;
-        ctx.fillStyle = "#a39a91"; ctx.font = `500 25px ${FONT}`;
-        const o = won(i.p); ctx.fillText(o, tx + w0, py);
-        const ow = ctx.measureText(o).width;
-        ctx.fillRect(tx + w0, py - 9, ow, 2);
-      }
-    }
-  });
-  ctx.fillStyle = "#6b625b"; ctx.font = `600 28px ${FONT}`; ctx.textAlign = "center";
-  ctx.fillText("holidaycakes.kr · 2026 서울 호텔 크리스마스 케이크 안내", W / 2, H - 52);
-  ctx.textAlign = "left";
-  return new Promise(res => c.toBlob(b => res(b), "image/png"));
-}
-const imgSheet = document.getElementById("imgSheet");
-let imgFile = null, imgUrl = null;
-async function openImageShare() {
-  if (!picks.length) return;
-  const ids = picks.slice();
-  document.getElementById("imgBody").innerHTML = `<p class="wait">이미지를 만드는 중…</p>`;
-  document.getElementById("imgSave").hidden = true; document.getElementById("imgShare").hidden = true;
-  if (sheet.open) sheet.close();
-  imgSheet.showModal();
-  let blob = null;
-  try { blob = await buildShareImage(ids); } catch (e) { blob = null; }
-  if (!blob) { document.getElementById("imgBody").innerHTML = `<p class="wait">이미지를 만들지 못했어요. 링크 공유를 이용해 주세요.</p>`; return; }
-  if (imgUrl) URL.revokeObjectURL(imgUrl);
-  imgUrl = URL.createObjectURL(blob);
-  imgFile = new File([blob], "christmas-cakes.png", { type: "image/png" });
-  document.getElementById("imgBody").innerHTML = `<img src="${imgUrl}" alt="담은 케이크 ${ids.length}개 이미지"><p class="hint">모바일에서는 이미지를 길게 눌러 저장할 수도 있어요.</p>`;
-  const save = document.getElementById("imgSave"); save.href = imgUrl; save.hidden = false;
-  document.getElementById("imgShare").hidden = !(navigator.canShare && navigator.canShare({ files: [imgFile] }));
-}
-document.getElementById("pickImg").addEventListener("click", openImageShare);
-document.getElementById("imgClose").addEventListener("click", () => imgSheet.close());
-imgSheet.addEventListener("click", e => { if (e.target === imgSheet) imgSheet.close(); });
-document.getElementById("imgShare").addEventListener("click", async () => {
-  if (!imgFile) return;
-  try { await navigator.share({ files: [imgFile], text: `어떤 케이크가 제일 나을까요? 번호로 골라 주세요 🎄\n${shareUrl(picks)}` }); }
-  catch (e) { if (e.name !== "AbortError") toast("공유하지 못했어요. 이미지 저장을 이용해 주세요"); }
 });
 
 // 목록
