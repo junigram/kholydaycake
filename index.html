@@ -103,7 +103,7 @@
   .thumb { position: relative; flex: none; align-self: center; width: 40px; height: 40px; border-radius: 8px; outline: none; }
   .thumb > img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); cursor: zoom-in; }
   .thumb .zoom { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; width: min(560px, 92vw, 86vh); padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.18); pointer-events: none; }
-  .thumb .zoom img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .thumb .zoom img { width: 100%; height: auto; max-height: calc(100vh - 96px); object-fit: contain; border-radius: 10px; display: block; }
   .thumb .ci { display: block; width: 40px; height: 40px; border-radius: 8px; background-repeat: no-repeat; background-color: var(--line); cursor: zoom-in; }
   .thumb .ci.big { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; cursor: default; }
   .thumb:hover .zoom, .thumb:focus .zoom { display: block; }
@@ -403,9 +403,9 @@ const VENUES = [
     src: ["nvSofitel", "blSS"] },
   { name: "포시즌스 호텔 서울", cat: "hotel", place: "서울 종로구 · 1층 컨펙션즈 바이 포시즌스",
     items: [
-      { n: "스노우 크리스탈 (16cm)", d: "눈 덮인 트리 모양, 피칸 프랄린, 구운 오렌지 마멀레이드, 오팔리스 무스, 솔티드 캐러멜", p: 150000 },
-      { n: "노엘 블리스 (15cm)", d: "선물 상자 모양, 라즈베리 루바브 콩포트, 바닐라 가나슈, 인텐스 바닐라 무스", p: 99000 },
-      { n: "블랙 포레스트 (15cm)", d: "다크초콜릿 무스, 체리 콩포트, 키르쉬 시럽, 마스카포네 크림", p: 78000 },
+      { n: "스노우 크리스탈", d: "눈 덮인 트리 모양, 피칸 프랄린, 구운 오렌지 마멀레이드, 오팔리스 무스, 솔티드 캐러멜", p: 150000, img: "https://four-seasons-hotel-seoul.myshopify.com/cdn/shop/files/2026-11-03130007.png?v=1793687766&width=720" },
+      { n: "노엘 블리스", d: "선물 상자 모양, 라즈베리 루바브 콩포트, 바닐라 가나슈, 인텐스 바닐라 무스", p: 99000, img: "https://four-seasons-hotel-seoul.myshopify.com/cdn/shop/files/2026-11-03125841.png?v=1793687699&width=720" },
+      { n: "블랙 포레스트", d: "다크초콜릿 무스, 체리 콩포트, 키르쉬 시럽, 마스카포네 크림", p: 78000, img: "https://four-seasons-hotel-seoul.myshopify.com/cdn/shop/files/2026-11-03125906.png?v=1793687619&width=720" },
     ],
     period: "11월 20일 ~ 1월 5일 · 픽업 11:00~19:50",
     how: "네이버 예약 · 온라인 주문 · **픽업은 7층 이그제큐티브 미팅 스위트 702호** · **픽업 5일 전부터 변경·추가 예약 불가** · **1인 최대 3개** · 레터링·18cm 사이즈업 불가 · 02-6388-5500",
@@ -496,7 +496,7 @@ const VENUES = [
       { n: "루돌프 기프트", d: "선물 상자 모양, 밀크 초콜릿 무스, 초콜릿 크런치, 라즈베리 콩포트", p: 130000 },
       { n: "노엘 리본", d: "리본 장식, 피스타치오, 딸기, 오렌지 제스트, 푀유틴", p: 130000 },
       { n: "블랙 포레스트", d: "초콜릿 쉬폰, 키르슈, 생크림, 생체리 · 브랜디 함유", p: 120000 },
-      { n: "딸기 쉬폰 (약 14cm)", d: "바닐라 쉬폰, 생크림, 국내산 딸기", p: 100000 },
+      { n: "딸기 쉬폰", d: "바닐라 쉬폰, 생크림, 국내산 딸기", p: 100000 },
       { n: "하이 산타 클로스 초콜릿", d: "마스코트 '하이' 모양 초콜릿 (케이크 아님)", p: 100000 },
       { n: "진저 브레드 하우스", d: "진저브레드, 아이싱 장식", p: 100000 },
       { n: "홈메이드 파나토네 (플레인·초콜릿)", d: "크리스마스 브레드", p: 45000 },
