@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 서울 호텔 크리스마스 케이크 안내</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --paper: #fffdf9;
+    --ink: #1f1a17;
+    --muted: #6f655d;
+    --line: #e4dbcf;
+    --red: #a3242c;
+    --red-soft: #f6e4e2;
+    --green: #2f5a43;
+    --green-soft: #e3ece5;
+    --gold: #9a7a3c;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.6; word-break: keep-all; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* 상단 */
+  header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; color: var(--red); font-weight: 700; }
+  h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.2; margin: 12px 0 16px; letter-spacing: -0.02em; font-weight: 800; }
+  .asof { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+
+  nav.toc { position: sticky; top: 0; z-index: 10; background: rgba(247,243,236,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 24px; overflow-x: auto; padding-top: 14px; padding-bottom: 14px; font-size: 14px; font-weight: 600; }
+  nav.toc a { text-decoration: none; color: var(--muted); white-space: nowrap; }
+  nav.toc a:hover { color: var(--ink); }
+
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 800; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+
+  /* 마감 일정 */
+  .timeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .dl { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .dl .date { flex: none; width: 52px; text-align: center; border-radius: 10px; background: var(--red-soft); color: var(--red); padding: 6px 0; font-weight: 800; line-height: 1.15; }
+  .dl .date small { display: block; font-size: 11px; font-weight: 600; }
+  .dl .date b { font-size: 20px; }
+  .dl.soon .date { background: var(--red); color: #fff; }
+  .dl.past { opacity: .45; }
+  .dl .what b { display: block; font-size: 15px; }
+  .dl .what span { font-size: 13px; color: var(--muted); }
+  .dday { display: inline-block; font-size: 11px; font-weight: 700; color: var(--red); margin-left: 4px; }
+
+  /* 필터 */
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .right { display: flex; gap: 8px; flex-wrap: wrap; }
+  select, input[type="search"] { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 8px 12px; color: var(--ink); }
+  input[type="search"] { width: 200px; }
+  .count { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .price-filter { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px 10px; margin-bottom: 16px; }
+  .pf-head { display: flex; align-items: baseline; gap: 10px; }
+  .pf-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .pf-out { font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .pf-reset { margin-left: auto; border: 0; background: none; font: inherit; font-size: 13px; color: var(--red); cursor: pointer; padding: 2px 4px; }
+  .pf-slider { position: relative; height: 28px; margin-top: 6px; }
+  .pf-track { position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: var(--line); }
+  .pf-fill { position: absolute; top: 0; bottom: 0; background: var(--red); border-radius: 2px; }
+  .pf-slider input[type="range"] { position: absolute; left: 0; top: 0; width: 100%; height: 28px; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+  .pf-slider input[type="range"]::-webkit-slider-runnable-track { background: none; height: 28px; }
+  .pf-slider input[type="range"]::-moz-range-track { background: none; }
+  .pf-slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; background: #fff; border: 2px solid var(--red); box-shadow: 0 1px 3px rgba(0,0,0,.15); cursor: grab; }
+  .pf-slider input[type="range"]::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--red); cursor: grab; }
+  .pf-slider input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--red); outline-offset: 2px; }
+  .pf-scale { position: relative; height: 16px; font-size: 12px; color: var(--muted); }
+  .pf-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .pf-scale span:first-child { transform: none; }
+  .pf-scale span:last-child { transform: translateX(-100%); }
+  .items li.out { opacity: .35; }
+
+  /* 카드 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .venue { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; }
+  .venue-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+  .venue h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+  .tag { flex: none; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .tag.hotel { background: var(--red-soft); color: var(--red); }
+  .tag.bakery { background: var(--green-soft); color: var(--green); }
+  .tag.mart { background: #efe7d6; color: var(--gold); }
+  .place { font-size: 13px; color: var(--muted); margin: 4px 0 14px; }
+  .items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .items li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .items li:last-child { border-bottom: 0; }
+  .items.folded li.more { display: none; }
+  .items.folded li:nth-child(6) { border-bottom: 0; }
+  .more-btn { align-self: stretch; margin: 4px 0 0; padding: 9px 0; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .more-btn::after { content: " ▾"; }
+  .more-btn[aria-expanded="true"]::after { content: " ▴"; }
+  .more-btn:hover { color: var(--ink); border-color: var(--muted); }
+  .items .nm { flex: 1; min-width: 0; }
+  .items .nm small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  /* 메뉴 사진: 행 높이 안의 작은 썸네일, 마우스를 올리거나 탭하면 크게 */
+  .thumb { position: relative; flex: none; align-self: center; width: 40px; height: 40px; border-radius: 8px; outline: none; }
+  .thumb > img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); cursor: zoom-in; }
+  .thumb .zoom { display: none; position: absolute; left: 50px; top: 50%; transform: translateY(-50%); z-index: 30; width: 320px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.18); pointer-events: none; }
+  .thumb .zoom img { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .thumb .ci { display: block; width: 40px; height: 40px; border-radius: 8px; background-repeat: no-repeat; background-color: var(--line); cursor: zoom-in; }
+  .thumb .ci.big { width: 306px; height: 306px; border-radius: 10px; cursor: default; }
+  .thumb:hover .zoom, .thumb:focus .zoom { display: block; }
+  .thumb:focus-visible > .ci, .thumb:focus-visible > img { outline: 2px solid var(--red); outline-offset: 2px; }
+  .items .pr { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .items .pr.na { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .limited { display: inline-block; font-size: 11px; font-weight: 700; color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px; }
+  .info { margin-top: auto; padding-top: 14px; font-size: 13.5px; display: grid; gap: 4px; }
+  .info div { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+  .info dt, .info .k { color: var(--muted); }
+  .items .pr s { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+  .items .pr .eb { display: block; color: var(--red); }
+  .items .pr small { display: block; font-size: 11.5px; color: var(--red); font-weight: 600; }
+  .eb-flag { display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+  .eb-box { margin-top: 14px; background: var(--red-soft); border-radius: 10px; padding: 12px 14px; font-size: 13.5px; }
+  .eb-box.off { background: #f1ece4; color: var(--muted); }
+  .eb-box .ttl { font-weight: 800; color: var(--red); font-size: 13px; margin-bottom: 6px; }
+  .eb-box.off .ttl { color: var(--muted); }
+  .eb-box .ttl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .eb-box .ttl-row .ttl { margin-bottom: 0; line-height: 1.3; }
+  .eb-box .ttl-row .st { line-height: 1.6; }
+  .phase { padding: 10px 0; }
+  .ttl-row + .phase { padding-top: 0; }
+  .phase:last-child { padding-bottom: 0; }
+  .phase + .phase { border-top: 1px dashed rgba(163,36,44,.25); }
+  .phase.ended { opacity: .5; }
+  .phase .when { font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .phase .when b { font-weight: 700; }
+  .eb-box .rate { display: block; font-size: 18px; font-weight: 800; color: var(--red); line-height: 1.2; }
+  .eb-box .pd { display: block; margin-top: 4px; font-size: 13px; }
+  .eb-box .when small b, dd b { font-weight: 700; color: var(--ink, inherit); }
+  .eb-box .when small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .st { flex: none; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+  .st.active { background: var(--red); color: #fff; }
+  .st.upcoming { background: var(--paper); color: var(--green); border: 1px solid var(--green); }
+  .st.ended { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .toggle { border: 1px solid var(--red); color: var(--red); background: var(--paper); }
+  .toggle[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn { flex: 1; min-width: 120px; white-space: nowrap; text-align: center; text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); transition: background .15s, border-color .15s; }
+  .btn:hover { border-color: var(--ink); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn.primary:hover { background: #3a322d; }
+  .btn.primary.naver { background: #03a94d; border-color: #03a94d; color: #fff; }
+  .btn.primary.naver:hover { background: #02903f; }
+  .btn.primary.alt { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+  .btn.primary.alt:hover { background: #f1ece4; }
+  .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .empty { padding: 40px; text-align: center; color: var(--muted); background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+  /* 예약 요령 */
+  .tips { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .tip { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .tip b { display: block; font-size: 16px; margin-bottom: 6px; }
+  .tip p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  footer { margin-top: 64px; padding: 32px 0 56px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  footer ul { padding-left: 18px; margin: 8px 0 0; }
+  footer li { margin: 2px 0; }
+
+  @media (max-width: 640px) {
+    header.hero { padding-top: 48px; }
+    .grid { grid-template-columns: 1fr; }
+    input[type="search"] { width: 100%; }
+    .right { width: 100%; }
+    .right > * { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">CHRISTMAS CAKE GUIDE 2026</div>
+    <h1>2026 서울 호텔 크리스마스 케이크 안내</h1>
+    <p class="asof">정보 기준일 2026년 12월 1일</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <div class="wrap">
+    <a href="#deadline">예약 마감 일정</a>
+    <a href="#list">케이크 목록</a>
+    <a href="#tips">예약 전 확인 사항</a>
+    <a href="#source">유의 사항</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="deadline">
+    <h2>예약 마감 일정</h2>
+    <p class="sub">사전예약 할인이나 예약 접수가 끝나는 날짜순. 오늘 기준으로 지난 일정은 흐리게 표시합니다.</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <section id="list">
+    <h2>케이크 목록</h2>
+    <p class="sub">얼리버드 할인이 진행 중이면 정상가 아래에 할인가를 함께 표시합니다. '최대' 할인은 가장 높은 할인율을 적용한 가격입니다.</p>
+
+    <div class="controls">
+      <div class="chips" role="group" aria-label="분류">
+        <button class="chip toggle" id="earlyToggle" aria-pressed="false">얼리버드 진행 중</button>
+      </div>
+      <div class="right">
+        <input type="search" id="q" placeholder="케이크·매장 이름 검색" aria-label="검색">
+      </div>
+    </div>
+    <div class="price-filter">
+      <div class="pf-head"><span class="pf-label">가격</span><output id="pfOut" class="pf-out"></output><button type="button" class="pf-reset" id="pfReset" hidden>초기화</button></div>
+      <div class="pf-slider">
+        <div class="pf-track"><div class="pf-fill" id="pfFill"></div></div>
+        <input type="range" id="pfMin" aria-label="최소 가격" min="0" max="1000" step="1">
+        <input type="range" id="pfMax" aria-label="최대 가격" min="0" max="1000" step="1">
+      </div>
+      <div class="pf-scale" id="pfScale"></div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="tips">
+    <h2>예약 전 확인 사항</h2>
+    <p class="sub">해마다 문의가 몰리는 부분을 정리했습니다.</p>
+    <div class="tips">
+      <div class="tip"><b>한정 수량</b><p>신라호텔 더 파이니스트 리저브(하루 3개), 그랜드 인터컨티넨탈 메리고라운드(하루 2개)처럼 수량이 적은 케이크는 일찍 마감됩니다.</p></div>
+      <div class="tip"><b>예약 채널별 할인 차이</b><p>같은 호텔이라도 네이버 예약, 캐치테이블, 카카오톡 예약하기, 전화 예약마다 할인율이 다릅니다. 결제 전에 채널별 조건을 비교해 보세요.</p></div>
+      <div class="tip"><b>픽업 시간과 장소</b><p>호텔마다 케이크를 받는 시간과 장소가 따로 정해져 있습니다. JW 메리어트 서울은 오전 11시 30분부터 오후 8시 30분까지 2층 파티세리에서 받습니다.</p></div>
+      <div class="tip"><b>호텔 케이크 예약 시점</b><p>23~25일 수령분은 마감이 앞당겨지는 경우가 많습니다. 앰배서더 서울 풀만은 12월 18일 18시에 접수를 마칩니다.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap" id="source">
+    <strong style="color:var(--ink)">유의 사항</strong>
+    <p style="margin:6px 0 0">2026년 12월 1일 기준으로 확인한 가격·기간·할인 조건 같은 사실 정보를 정리했습니다. 가격·수량·할인 조건은 판매처 사정에 따라 바뀔 수 있으니 예약 전에 공식 채널에서 다시 확인해 주세요.</p>
+    <p style="margin:6px 0 0">이 페이지는 각 호텔과 제휴하지 않은 개인 안내 페이지입니다. 호텔 이름과 메뉴 이름은 안내 목적으로만 사용했으며, 메뉴 사진은 호텔 공식 페이지에 게시된 이미지를 연결해 표시하며, 저작권은 각 호텔에 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+const SOURCES = {
+  hk:  { name: "한국경제 (11.27)", url: "https://www.hankyung.com/article/202611261253i" },
+  sg:  { name: "세계일보 (11.26)", url: "https://www.segye.com/newsView/20261126504404" },
+  dd:  { name: "디지털데일리 (11.14)", url: "https://www.ddaily.co.kr/page/view/2026111323481728150" },
+  sg2: { name: "세계일보 (11.21)", url: "https://www.segye.com/newsView/20261121501638" },
+  fn:  { name: "파이낸셜뉴스 (11.29)", url: "https://www.fnnews.com/news/202611290621036575" },
+  pl:  { name: "폴리뉴스 (11.30)", url: "https://www.polinews.co.kr/news/articleView.html?idxno=749562" },
+  sp:  { name: "서플 (12.01)", url: "https://supple.kr/news/cmx41hwiqfbirkwp84naxa4ut" },
+  at:  { name: "아시아투데이 (12.01)", url: "https://www.asiatoday.co.kr/kn/view.php?key=20261201010000297" },
+  se:  { name: "서울신문 (12.01)", url: "https://www.seoul.co.kr/news/economy/2026/12/01/20261201500047" },
+  ft:  { name: "푸드투데이 (12.01)", url: "https://www.foodtoday.or.kr/news/article.html?no=210229" },
+  nt:  { name: "뉴스1 (11.27)", url: "https://m.news.nate.com/view/20261127n07907" },
+  mk:  { name: "make2t (11.30)", url: "https://www.make2t.kr/2026/11/2026-hotel-christmas-cake-prices.html" },
+  tr:  { name: "트립닷컴 블로그", url: "https://kr.trip.com/blog/christmas-cake-2026/" },
+  nvJWD: { name: "네이버 예약 (JW 동대문, 12.01 확인)", url: "https://booking.naver.com/booking/6/bizes/69277?area=plt" },
+  nvJWS: { name: "네이버 예약 (JW 서울 파티세리, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/237590/items/4646589" },
+  nvWH: { name: "네이버 예약 (워커힐, 12.01 확인)", url: "https://map.naver.com/p/search/%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC/place/19878173?c=15.00,0,0,0,dh&placePath=%2Fbooking%3Fbk_query%3D%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%26entry%3Dbmp%26fromPanelNum%3D2%26timestamp%3D202612012029%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC" },
+  nvGIC: { name: "네이버 예약 (그랜드 인터컨티넨탈 메르카토521, 12.01 확인)", url: "https://pcmap.place.naver.com/restaurant/37244455/booking" },
+  nvWestin: { name: "네이버 예약 (웨스틴 에딧, 12.01 확인)", url: "https://pcmap.place.naver.com/restaurant/2055628628/booking" },
+  blSS: { name: "네이버 블로그 ssunkong__ (잠실·송파 케이크 정리)", url: "https://blog.naver.com/ssunkong__" },
+  nvSofitel: { name: "네이버 예약 (소피텔 쟈뎅 디베르, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/581865/items/8263869" },
+  nvFS: { name: "네이버 예약 (포시즌스 컨펙션즈, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/868336/items/8152998" },
+  nvDragon: { name: "네이버 예약 (서울드래곤시티 알라메종 델리, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/224217/items/8209344" },
+  nvEastpole: { name: "네이버 예약 (풀만 이스트폴 카페 소셜, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/1451265/items/8206861" },
+  nv1955: { name: "네이버 예약 (앰배서더 서울 풀만 1955 그로서리아, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/706084/items/8236799" },
+  nvLM: { name: "네이버 예약 (르메르디앙 명동 르물랑, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/794969/items/8165395" },
+  ftCon: { name: "파이낸셜투데이 (콘래드, 11.12)", url: "https://www.ftoday.co.kr/news/articleView.html?idxno=369552" },
+  skCon: { name: "숙박매거진 (콘래드, 11.12)", url: "https://www.sukbakmagazine.com/news/articleView.html?idxno=69957" },
+  nfGH: { name: "뉴스플릭스 (그랜드 하얏트, 11.04)", url: "https://www.newsflix.co.kr/news/articleView.html?idxno=32991" },
+  ntGH: { name: "뉴스탭 (그랜드 하얏트, 11.04)", url: "https://www.newstap.co.kr/news/articleView.html?idxno=337187" },
+  nvAnto: { name: "네이버 예약 (안토 델리, 12.01 확인)", url: "https://pcmap.place.naver.com/restaurant/1203107443/booking" },
+  nvJP: { name: "네이버 예약 (조선 팰리스 조선델리 더 부티크, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/701753/items/8195837" },
+  oSignielPS: { name: "시그니엘 서울 공식 · 페이스트리 살롱 (12.01 확인)", url: "https://www.lottehotel.com/seoul-signiel/ko/dining/bakery-pastry-salon" },
+  nvBanyan: { name: "네이버 예약 (몽상클레르 반얀트리점, 12.01 확인)", url: "https://booking.naver.com/booking/6/bizes/445490" },
+  nvGL: { name: "네이버 예약 (더그랜드롯데 서울 델리카한스, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/64600/items/3400439" },
+  npLotte: { name: "뉴스핌 (12.01)", url: "https://www.newspim.com/news/view/20261201000086" },
+  oKen: { name: "켄싱턴호텔 여의도 공식 (12.01 확인)", url: "https://kensington.co.kr/hyd/promotion/dining_view?seq=965" },
+  tpKen: { name: "더파워 (12.01)", url: "https://www.thepowernews.co.kr/view.php?ud=202612011035209153de3f0aa1be_7" },
+  nvNovo: { name: "네이버 예약 (노보텔 강남 로비라운지, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/180211/items/8269121" },
+  etNovo: { name: "이투데이 (11.27)", url: "https://m.news.nate.com/view/20261127n05476" },
+  oNovo: { name: "앰배서더 호텔 그룹 공식 (12.01 확인)", url: "https://www.ambatel.com/ko/offer/eventDetail.do?prod_id=11400&sel_hotel_code=" },
+  oBanyan: { name: "반얀트리 서울 공식 (12.01 확인)", url: "https://www.banyantreeclub.com/mobile/offers/view.asp?sort=dining&idx=713" },
+  nvNaru: { name: "네이버 예약 (마포 에이트, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/799241/items/8196595" },
+  frNaru: { name: "파이낸셜리뷰 (2026 겨울 케이크)", url: "https://www.financialreview.co.kr/news/articleView.html?idxno=46622" },
+  khNaru: { name: "경향신문 (11.27)", url: "https://www.khan.co.kr/article/202611271023001/" },
+  nvGH: { name: "네이버 예약 (그랜드 하얏트 서울 더 델리, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/237294/items/8253589" },
+  nvWJ: { name: "네이버 예약 (웨스틴 조선 서울 조선델리, 12.01 확인)", url: "https://pcmap.place.naver.com/restaurant/558674555/booking" },
+  nvCon: { name: "네이버 예약 (콘래드 서울 플레임즈, 12.01 확인)", url: "https://m.booking.naver.com/booking/6/bizes/172767/items/8231187" },
+  nsDragon: { name: "뉴스탭 (서울드래곤시티)", url: "https://www.newstap.co.kr/news/articleView.html?idxno=337412" },
+  oShilla:  { name: "서울신라호텔 공식 (12.01 확인)", url: "https://www.shillahotels.com/ko/theshilla/seoul/offers/eventDetail.do?no=6056" },
+  oJW:      { name: "JW 메리어트 서울 공식", url: "https://www.marriott.com/ko/offers/festive-cake-off-262714/seljw-jw-marriott-hotel-seoul" },
+  oGIC:     { name: "그랜드 인터컨티넨탈 공식 (12.01 확인)", url: "https://seoul.intercontinental.com/ko/promotion/dining/ykzAyeLqS3uBcj5i4goGbgAAAaHnXpJF" },
+  oWestin:  { name: "웨스틴 파르나스 공식 (12.01 확인)", url: "https://www.thewestinseoulparnas.com/kor/offers/dining/0vR7T09ieZWesG3J" },
+  oSigniel: { name: "시그니엘 서울 공식 (12.01 확인)", url: "https://www.lottehotel.com/seoul-signiel/ko/offers/dining/ultimate_holidays" },
+  oFS:      { name: "포시즌스 서울 온라인숍", url: "https://four-seasons-hotel-seoul.myshopify.com/collections/cake-whole" },
+  o1955:    { name: "앰배서더 서울 풀만 공식", url: "https://www.ambatel.com/theambassador/seoul/ko/offersView.do?prod_id=11385&sel_hotel_code=" },
+  oLM:      { name: "르메르디앙 명동 공식", url: "https://www.marriott.com/ko/offers/festive-season-edition-off-259573/selmm-le-meridien-seoul-myeongdong" },
+};
+
+const VENUES = [
+  { name: "서울신라호텔", cat: "hotel", place: "서울 중구 · 1층 패스트리 부티크",
+    items: [
+      { n: "더 파이니스트 리저브", d: "샤토 디켐·화이트 트러플, 밀푀유 · 전화 예약만", p: 600000, lim: "하루 3개" },
+      { n: "더 신라 루돌프 베어", d: "신라 베어 초콜릿, 살구레몬·히비스커스", p: 400000 },
+      { n: "화이트 홀리데이", d: "화이트·초콜릿 시트, 생크림·딸기, 스페셜 캔들 · 25일까지", p: 190000 },
+      { n: "윈터 그레이스", d: "신선한 딸기, 부드러운 크림", p: 175000 },
+    ],
+    period: "판매 12월 1~31일 (화이트 홀리데이는 25일까지) · **한정 판매로 조기 마감될 수 있음**", how: "사전 예약 권장 · 패스트리 부티크 02-2230-3377 (**파이니스트 리저브는 전화 예약만**)", early: { none: "얼리버드 할인 없음" }, src: ["oShilla", "hk", "sg"] },
+  { name: "워커힐", cat: "hotel", place: "서울 광진구 · 그랜드 워커힐 1층 르 파사쥬",
+    items: [
+      { n: "뤼미에르 골든 노엘", d: "딸기 샌드, 0.5g 순금 장식·보증서", p: 550000, er: 5 },
+      { n: "뤼미에르 드 노엘", d: "크리스마스 스페셜, 누가·견과류·피넛 크림", p: 95000, er: 10 },
+    ],
+    period: "골든 노엘 12월 22~25일 수령 · 드 노엘 12월 1~25일 판매", how: "네이버 예약 · 12월 5일부터 전화·방문",
+    early: { phases: [ { s: "2026-11-11", e: "2026-12-04", min: 5, max: 10, ch: "네이버 예약", note: "골든 노엘 5%, 드 노엘 10%" } ] },
+    src: ["nvWH", "hk", "sg", "dd"] },
+  { name: "JW 메리어트 호텔 서울", cat: "hotel", place: "서울 서초구 · 2층 플레이버즈 앞 파티세리",
+    items: [
+      { n: "테디 베어 크리스마스", d: "트리 모양, 발로나 초콜릿·체리 콩포트, 브론테 피스타치오 무스, 샤프란 크레뮈", p: 450000 },
+      { n: "레드 벨벳 글로우", d: "촛불 모양, 레드벨벳·초콜릿 스펀지, 크림치즈 버터크림", p: 160000 },
+      { n: "스노우 스트로베리", d: "생딸기, 마스카포네 크림, 키르쉬 휘핑 가나슈", p: 150000 },
+      { n: "베리 부쉬 드 노엘", d: "라즈베리·딸기 무스", p: 135000 },
+      { n: "스타라이트 바닐라 무스", d: "마다가스카르·타히티 바닐라 무스", p: 135000 },
+      { n: "그린 트리 타르트", d: "말차·유자", p: 120000 },
+      { n: "슈톨렌", d: "크리스마스 브레드", p: 75000 },
+      { n: "파네토네 (플레인·초코)", d: "크리스마스 브레드", p: 70000 },
+    ],
+    period: "예약 12월 22일까지 (수령 3일 전, **당일 예약 불가**) · 수령 12월 1~25일 11:30~20:30",
+    how: "네이버 선결제 예약 · **레터링 불가** · **하루 전·당일 취소 시 환불 불가** · 상품권·바우처는 전화 예약 02-6282-6740~41",
+    early: { phases: [ { s: null, e: "2026-12-22", min: 10, max: 10, ch: "네이버 선결제 예약", note: "**12월 24·25일 수령분 제외** · **카드·멤버십 할인 중복 불가**" } ] },
+    src: ["nvJWS", "oJW", "hk", "dd"] },
+  { name: "JW 메리어트 동대문 스퀘어 서울", cat: "hotel", place: "서울 종로구 · 서울 베이킹 컴퍼니",
+    items: [
+      { n: "더 사운드 오브 노엘", d: "LP 턴테이블 모양 · 얼리버드 제외", p: 400000, lim: "50개", noEarly: true },
+      { n: "포레 드 노엘", d: "발로나 만자리 초콜릿", p: 179000 },
+    ],
+    period: "예약 12월 23일까지 · 수령 12월 11~25일", how: "네이버 예약",
+    early: { phases: [ { s: null, e: null, min: 10, max: 10, ch: "네이버 예약 · 페스티브 케이크", note: "**스페셜 페스티브 케이크는 할인 제외**" } ] },
+    src: ["nvJWD", "sg", "tr"] },
+  { name: "그랜드 인터컨티넨탈 서울 파르나스", cat: "hotel", place: "서울 강남구 · 1층 메르카토521",
+    items: [
+      { n: "메리고라운드", d: "회전목마 초콜릿 쇼피스, 바스크 치즈케이크·딸기, 라즈베리 마카롱", p: 400000, lim: "하루 2개", noEarly: true },
+      { n: "산타 아이베어", d: "젤리·누가를 채운 아이베어 초콜릿 쇼피스", p: 200000 },
+      { n: "메리 베리", d: "바닐라 빈 마스카포네 크림, 딸기 샤를로트", p: 140000 },
+      { n: "스노우 트리", d: "피스타치오 샹티이, 딸기, 클레멘타인 콩피", p: 130000 },
+      { n: "트리 아래의 선물", d: "다크초콜릿·헤이즐넛 프랄린 부쉬 드 노엘", p: 130000 },
+      { n: "홀리 졸리", d: "초콜릿 샹티이, 헤이즐넛 캐러멜, 살구 콩피", p: 130000 },
+      { n: "첫 번째 크리스마스", d: "바닐라 마스카포네·화이트초콜릿 무스, 로투스 크럼블", p: 120000 },
+      { n: "화이트 원더랜드", d: "바닐라 화이트초콜릿 무스, 아마레나 체리, 피스타치오", p: 120000 },
+      { n: "윈터 몽블랑", d: "초콜릿 시트, 밤크림, 내피밤", p: 120000 },
+      { n: "스노우맨", d: "바나나·캐러멜, 피칸·헤이즐넛 크런치, 지바라 초콜릿 무스", p: 110000 },
+      { n: "슈톨렌", d: "크리스마스 브레드 · 럼 절임 과일, 바닐라 마지팬", p: 65000 },
+      { n: "클래식 파네토네", d: "크리스마스 브레드 · 오렌지 필, 건포도, 화이트초콜릿", p: 60000 },
+      { n: "얼그레이 초콜릿 파네토네", d: "크리스마스 브레드 · 얼그레이, 다크·밀크초콜릿", p: 60000 },
+    ],
+    period: "판매 12월 1~31일 · 60,000~400,000원", how: "네이버 예약 · 캐치테이블 · 카카오 예약하기 · **48시간 전 예약 필수** · 메르카토521 (매일 07:00~22:00) 02-559-7653",
+    early: { phases: [ { s: null, e: "2026-11-24", min: 10, max: 10, ch: "캐치테이블 사전예약", note: "**메리고라운드 제외**" } ] },
+    src: ["oGIC", "nvGIC", "hk", "sg"] },
+  { name: "웨스틴 서울 파르나스", cat: "hotel", place: "서울 강남구 · 에딧(ÉDIT)",
+    items: [
+      { n: "곰돌이 마차", d: "선물 실은 초콜릿 마차 속 딸기 케이크, 웰리베어 키링 포함", p: 350000, lim: "50개 · 하루 3개", noEarly: true },
+      { n: "소원을 담은 트리", d: "바닐라 딸기 콩피·마스카포네 샹티이, 화이트초콜릿 트리", p: 130000 },
+      { n: "딸기 케이크", d: "바닐라 빈 동물성 생크림, 생딸기", p: 120000 },
+      { n: "홀리데이 기프트", d: "헤이즐넛 무스·유자 크림·라즈베리 콩피 화이트 오너먼트", p: 110000 },
+      { n: "윈터 과일 플래터", d: "카카오 브라우니·두바이 초콜릿 위 딸기·블루베리·체리 코코넛 무스", p: 110000 },
+      { n: "허그 베어", d: "초콜릿 스펀지, 오렌지 쇼콜라 크레뮤, 발로나 초콜릿 샹티이", p: 98000 },
+      { n: "미니 슈톨렌 3종", d: "크리스마스 브레드 · 클래식·녹차·초콜릿", p: 70000 },
+      { n: "파네토네", d: "크리스마스 브레드 · 천연 효모, 오렌지 필", p: 50000 },
+    ],
+    period: "판매 12월 1~31일 · 50,000~350,000원", how: "네이버 예약 · 로비층 에딧(ÉDIT) 02-3430-8653",
+    early: { phases: [ { s: null, e: "2026-11-24", min: 10, max: 10, ch: "캐치테이블 사전예약", note: "**곰돌이 마차 제외**" } ] },
+    src: ["nvWestin", "oWestin", "dd"] },
+  { name: "시그니엘 서울", cat: "hotel", place: "서울 송파구 · 롯데월드타워 79층 페이스트리 살롱",
+    items: [
+      { n: "노엘 판타지", d: "트러플 제누와즈, 라즈베리·돔 페리뇽 샴페인 젤리, 마스카포네 바닐라 무스", p: 350000 },
+      { n: "시그니엘 윈터 스파이어", d: "롯데월드타워 모양, 마스카포네 바닐라 무스·딸기 젤리, 피스타치오 카다이프", p: 210000 },
+      { n: "화이트 세레니티", d: "보늬밤 몽블랑, 바닐라 크림, 피스타치오 스펀지, 카시스 콩포트", p: 120000 },
+      { n: "위시 트리", d: "쁘띠 디저트", p: 26000 },
+      { n: "포레스트 비쥬", d: "쁘띠 디저트", p: 27000 },
+      { n: "디어 루돌프", d: "쁘띠 디저트", p: 27000 },
+      { n: "윈터 메종", d: "쁘띠 디저트", p: 27000 },
+    ],
+    period: "사전예약 12월 1~13일 · 판매·픽업 12월 14~25일", how: "공식 홈페이지 다이닝 예약(페이스트리 살롱 선택) 또는 전화 02-3213-1212 · **홀 케이크는 수령일 2일 전까지 예약** · 페이스트리 살롱 11:00~22:00", src: ["oSigniel", "oSignielPS", "blSS", "hk"] },
+  { name: "소피텔 앰배서더 서울", cat: "hotel", place: "서울 송파구 · 6층 쟈뎅 디베르",
+    items: [
+      { n: "사팽 앙샹테", d: "트리 모양, 블랙커런트 콩피·베일리스 밤 샹티이, 초콜릿 제누아즈·솔티드 아몬드 크루스티앙 · 알코올 함유", p: 130000 },
+      { n: "일루미나시옹", d: "헤이즐넛 크림·프랄린, 딸기 콩피, 크루스티앙", p: 120000 },
+      { n: "르 노엘 루즈", d: "오렌지 블라썸 딸기 콩피, 바닐라 디플로마트 크림, 마스카포네 샹티이 샤를로트", p: 110000 },
+    ],
+    period: "픽업 12월 1~31일", how: "네이버 예약 · **이용일 3일 전 23:59까지 예약·취소·환불 가능** · 쟈뎅 디베르 (매일 08:00~21:00)",
+    early: { phases: [ { s: null, e: "2026-11-30", min: 10, max: 10, ch: "네이버 예약" } ] },
+    src: ["nvSofitel", "blSS"] },
+  { name: "포시즌스 호텔 서울", cat: "hotel", place: "서울 종로구 · 1층 컨펙션즈 바이 포시즌스",
+    items: [
+      { n: "스노우 크리스탈 (16cm)", d: "눈 덮인 트리 모양, 피칸 프랄린, 구운 오렌지 마멀레이드, 오팔리스 무스, 솔티드 캐러멜", p: 150000 },
+      { n: "노엘 블리스 (15cm)", d: "선물 상자 모양, 라즈베리 루바브 콩포트, 바닐라 가나슈, 인텐스 바닐라 무스", p: 99000 },
+      { n: "블랙 포레스트 (15cm)", d: "다크초콜릿 무스, 체리 콩포트, 키르쉬 시럽, 마스카포네 크림", p: 78000 },
+    ],
+    period: "11월 20일 ~ 1월 5일 · 픽업 11:00~19:50",
+    how: "네이버 예약 · 온라인 주문 · **픽업은 7층 이그제큐티브 미팅 스위트 702호** · **픽업 5일 전부터 변경·추가 예약 불가** · **1인 최대 3개** · 레터링·18cm 사이즈업 불가 · 02-6388-5500",
+    early: { none: "얼리버드 할인 없음 (정상가 판매)" }, src: ["nvFS", "oFS", "sg", "dd"] },
+  { name: "서울드래곤시티", cat: "hotel", place: "서울 용산구 · 이비스 스타일 1층 알라메종 델리",
+    items: [
+      { n: "시그니처 베이비 드라코", d: "한라봉·초콜릿", p: 110000 },
+      { n: "크리스마스 우드랜드", d: "다크 초콜릿 무스, 체리", p: 80000 },
+      { n: "윈터 엘더", d: "브라우니·가나슈, 화이트 눈꽃 장식", p: 75000 },
+      { n: "딸기 쇼트 케이크", d: "딸기, 레드 초콜릿 장식", p: 75000 },
+      { n: "블랙 포레스트 머드케이크", d: "초콜릿 케이크, 가나슈", p: 75000 },
+      { n: "슈톨렌", d: "크리스마스 브레드 · 건과일, 마지팬, 아몬드", p: 30000 },
+      { n: "파네토네", d: "크리스마스 브레드 · 건과일, 버터", p: 25000 },
+      { n: "포레블랑 (쁘띠)", d: "얼그레이·화이트 초콜릿 무스, 열대과일 콩피", p: 22000 },
+      { n: "베어 이글루 (쁘띠)", d: "티라미수, 헤이즐넛 크루스티앙", p: 20000 },
+      { n: "크리스마스 레드 트리 (쁘띠)", d: "초콜릿·캐러멜", p: 19000 },
+      { n: "크리스마스 그린 트리 (쁘띠)", d: "피스타치오", p: 19000 },
+      { n: "부슈 드 노엘 (쁘띠)", d: "초콜릿 무스, 월넛 크로칸트, 배 마멀레이드", p: 18000 },
+    ],
+    period: "픽업 12월 1~25일 11:00~21:00",
+    how: "네이버 예약 · 카카오톡 예약하기 · **방문 3일 전까지 예약 (당일 예약 불가)** · 알라메종 델리 02-2223-7451",
+    early: { phases: [
+      { s: "2026-11-17", e: "2026-12-06", min: 15, max: 15, ch: "카카오톡 예약하기" },
+      { s: null, e: null, min: 5, max: 5, ch: "네이버 예약" },
+    ] },
+    src: ["nvDragon", "nsDragon", "hk", "dd"] },
+  { name: "풀만 앰배서더 서울 이스트폴", cat: "hotel", place: "서울 광진구 · GF 카페 소셜",
+    items: [
+      { n: "화이트 트리", d: "바닐라 제누아즈, 타히티 바닐라빈 크림, 딸기 콤포트", p: 120000 },
+      { n: "메종 진저 하우스", d: "진저하우스 모양, 헤이즐넛 비스퀴, 산딸기 콤포트, 밀크초콜릿", p: 110000 },
+      { n: "언박스 더 매직", d: "선물 상자 모양, 발로나 다크 초콜릿 시트, 과나하 가나슈 · 아코르 플러스 할인 제외", p: 89000 },
+    ],
+    period: "예약 11월 27일 ~ 12월 12일 · 픽업 12월 1~31일",
+    how: "네이버 예약 · 레터링 불가 · 카페 소셜 02-3450-6098",
+    early: { phases: [
+      { s: "2026-11-03", e: "2026-11-30", min: 15, max: 15, ch: "사전예약 1차" },
+      { s: "2026-12-01", e: "2026-12-12", min: 10, max: 10, ch: "사전예약 2차", soldOut: true, note: "**한정 수량 소진으로 조기 종료**" },
+    ] },
+    src: ["nvEastpole", "mk"] },
+  { name: "앰배서더 서울 풀만", cat: "hotel", place: "서울 중구 · 1955 그로서리아",
+    items: [
+      { n: "말차 포레스트 노엘", d: "트리 모양, 말차·초콜릿·호지차 무스", p: 85000 },
+      { n: "1955 부쉬 드 노엘", d: "장작 모양, 초코 스펀지, 다크 초콜릿 크림", p: 82000 },
+      { n: "유자 스노우 글로브", d: "크림치즈 무스, 유자 가나슈, 블루베리 쿨리", p: 79000 },
+      { n: "루비 피스타치오 무스", d: "딸기 무스, 피스타치오 크루스티앙, 아몬드 조콩드, 딸기 콩포트", p: 79000 },
+    ],
+    period: "12월 1~31일 · **23~25일 수령분은 18일 18시 마감**",
+    how: "네이버 예약 · **수령 3일 전까지 예약 (1·2일 전, 당일 불가)** · **당일 취소 불가** · **멤버십 포함 모든 할인 적용 불가** · 02-2270-3131",
+    early: { none: "얼리버드 할인 없음" }, src: ["nv1955", "o1955", "mk"] },
+  { name: "르메르디앙 서울 명동", cat: "hotel", place: "서울 중구 · 4층 르물랑",
+    items: [
+      { n: "메리 베리 트리", d: "트리 모양, 라즈베리·딸기 무스, 진주 오너먼트 장식", p: 85000 },
+      { n: "파리 에펠 블랑", d: "밀크·화이트 초콜릿", p: 82000 },
+      { n: "스노위 버디", d: "눈사람 모양, 바닐라 무스, 캐러멜", p: 79000 },
+      { n: "스트로베리 스노우 가든", d: "죽향 딸기, 바닐라 크림 생크림 케이크", p: 75000 },
+    ],
+    period: "예약 10월 28일 ~ 12월 28일 · 픽업 12월 1~31일 10:00~20:00",
+    how: "네이버 예약 · **픽업 3일 전까지 예약** · **픽업 당일·하루 전 취소 시 환불 불가** · 메리어트 본보이 포인트 결제 가능(적립 불가) · 무료 발레·3시간 주차 · 르물랑 02-2184-7310",
+    early: { phases: [ { s: "2026-10-28", e: "2026-11-22", min: 10, max: 10, ch: "사전예약" } ] },
+    src: ["nvLM", "oLM", "tr"] },
+  { name: "웨스틴 조선 서울", cat: "hotel", place: "서울 중구 · 조선델리",
+    items: [
+      { n: "핑크 머랭 트리", d: "레드벨벳 시트, 크림치즈 필링 · 전화 예약만", p: 350000, lim: "30개" },
+      { n: "스노우 스위트 하우스", d: "하우스 모양, 화이트 시트, 화이트 초코 크림, 헤이즐넛 스프레드", p: 180000 },
+      { n: "메리 베어 트리", d: "초콜릿 시트, 마스카포네 크림", p: 150000 },
+      { n: "노엘 캐러셀", d: "레드벨벳 시트, 크림치즈 필링", p: 120000 },
+      { n: "부쉬 드 노엘", d: "초콜릿 쿠키·시트, 얼그레이 크림", p: 72000 },
+    ],
+    period: "12월 1~25일",
+    how: "네이버 예약 · **최소 3일 전 예약 필수** · **핑크 머랭 트리는 전화 예약만 (30개 한정)**",
+    early: { none: "얼리버드 할인 없음" },
+    src: ["nvWJ"] },
+  { name: "콘래드 서울", cat: "hotel", place: "서울 영등포구 · 로비층 플레임즈",
+    items: [
+      { n: "시그니처 트리", d: "은행잎 장식 트리 모양, 바닐라 무스, 헤이즐넛 프랄린, 자허 토르테, 오렌지 콤포트 · 초 사용 불가", p: 135000 },
+      { n: "뒤 레브", d: "회전목마 모양, 크림치즈 무스, 당근 케이크, 몽블랑 밤 크림", p: 125000 },
+      { n: "라 쁘띠 포레", d: "우롱차 둘세 초콜릿 무스, 도토리 크레뮤, 흑설탕 캐러멜, 대추", p: 115000 },
+      { n: "스트로베리 쇼트 케이크", d: "화이트 제누아즈, 생딸기, 생크림, 화이트 초콜릿 눈꽃", p: 110000 },
+      { n: "뉘 카카오", d: "발로나 과나하 초콜릿 무스, 말차 몽테 크림, 밀크 초콜릿 크루스티앙", p: 105000 },
+      { n: "미니 케이크 6종", d: "홀케이크 5종 + 네쥬, 각 가격", p: 25000 },
+    ],
+    period: "판매 기간 미공개 · 12월 17~25일 레터링 중단",
+    how: "네이버 예약 · **방문 2일 전부터 취소·환불 불가** (3일 전까지 전액 환불) · 플레임즈에서 픽업",
+    src: ["nvCon", "ftCon", "skCon", "hk"] },
+  { name: "그랜드 하얏트 서울", cat: "hotel", place: "서울 용산구 · 로비층 더 델리",
+    items: [
+      { n: "페스티브 블랑", d: "눈 덮인 트리 모양, 밤 크림, 블랙커런트 젤리, 오팔리스 바닐라 크림", p: 150000 },
+      { n: "루돌프 기프트", d: "선물 상자 모양, 밀크 초콜릿 무스, 초콜릿 크런치, 라즈베리 콩포트", p: 130000 },
+      { n: "노엘 리본", d: "리본 장식, 피스타치오, 딸기, 오렌지 제스트, 푀유틴", p: 130000 },
+      { n: "블랙 포레스트", d: "초콜릿 쉬폰, 키르슈, 생크림, 생체리 · 브랜디 함유", p: 120000 },
+      { n: "딸기 쉬폰 (약 14cm)", d: "바닐라 쉬폰, 생크림, 국내산 딸기", p: 100000 },
+      { n: "하이 산타 클로스 초콜릿", d: "마스코트 '하이' 모양 초콜릿 (케이크 아님)", p: 100000 },
+      { n: "진저 브레드 하우스", d: "진저브레드, 아이싱 장식", p: 100000 },
+      { n: "홈메이드 파나토네 (플레인·초콜릿)", d: "크리스마스 브레드", p: 45000 },
+      { n: "페스티브 쿠키 박스", d: "모둠 쿠키 세트", p: 45000 },
+      { n: "홈메이드 스톨렌", d: "크리스마스 브레드 · 견과, 건과일, 마지판", p: 42000 },
+    ],
+    period: "예약·픽업 12월 1~31일 · 픽업 10:00~20:00",
+    how: "네이버 예약 · **픽업 2일 전까지 예약** · **픽업 2일 전부터 취소·환불 불가** · 12월 레터링 불가 · 월드 오브 하얏트 적립 불가 · 더 델리 02-799-8167",
+    early: { none: "얼리버드 할인 없음" },
+    src: ["nvGH", "nfGH", "ntGH"] },
+  { name: "안토", cat: "hotel", place: "서울 강북구 · 안토 델리",
+    items: [
+      { n: "샤를로트 딸기 생크림", d: "", p: 91000 },
+      { n: "노엘 트리", d: "", p: 89000 },
+      { n: "플뢰르 드 노엘", d: "", p: 79000 },
+      { n: "부쉬 드 노엘", d: "", p: 79000 },
+      { n: "천사의 날개", d: "", p: 79000 },
+    ],
+    period: "예약·판매 12월 1~31일", how: "네이버 예약",
+    src: ["nvAnto"] },
+  { name: "조선 팰리스 서울 강남", cat: "hotel", place: "서울 강남구 · 조선델리 더 부티크",
+    items: [
+      { n: "설월 (雪月)", d: "달항아리 모양, 아몬드·바닐라 층", p: 280000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-S1.jpg" },
+      { n: "백옥매화 (白玉梅花)", d: "부쉬 드 노엘, 잣 가나슈·매실 마멀레이드·피스타치오 비스퀴·오렌지 블라썸 카라멜", p: 260000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-B.jpg" },
+      { n: "스트로베리 피스타치오 프레지에", d: "제누와즈, 바닐라 무슬린 크림, 딸기", p: 110000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-2.jpg" },
+      { n: "스트로베리 샤를로트", d: "딸기 콩피, 바닐라 마스카포네 크림", p: 110000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-5.jpg" },
+      { n: "화이트 벨벳", d: "레드벨벳 시트, 딸기잼, 크림치즈 프로스팅", p: 110000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-4.jpg" },
+      { n: "스트로베리 요거트 타르트", d: "딸기·라즈베리, 요거트 무스, 크럼블", p: 100000, img: "https://lounge.josunhotel.com/wp-content/uploads/2026/11/josun-palace-christmas-cake-1.jpg" },
+    ],
+    how: "네이버 예약 · **레터링 불가** · 초 1개 제공 · **24~25일 픽업은 3층 더 그레이트 홀** · **취소·환불은 픽업 3일 전까지 (당일 불가)** · 픽업 당일 결제수단·상품 변경 불가 · 픽업 시 1시간 무료 주차 등록",
+    src: ["nvJP"] },
+  { name: "더그랜드롯데 서울", cat: "hotel", place: "서울 중구 · 델리카한스",
+    items: [
+      { n: "크리스마스 쥬얼", d: "보석함 2개 모양 (레드·블루·화이트), 루이 로드레 크리스탈 샴페인·라즈베리·타히티 바닐라 무스, 트러플 크림", p: 500000, lim: "시즌 50개", img: "https://img.lottehotel.com/cms/asset/2026/12/01/50645/2030-1440-din-LTSE.webp" },
+      { n: "골든 화이트 트리", d: "트리 모양, 로스팅 바닐라 무스, 아몬드·헤이즐넛·카카오닙스, 망고·패션후르츠·바나나, 헤네시 VSOP 스펀지", p: 180000, img: "https://img.lottehotel.com/cms/asset/2026/12/01/50649/2032-4-1440-din-LTSE.webp" },
+      { n: "산타클로스", d: "산타 모자 모양, 베리 무스, 바닐라 가나슈 몽떼·초콜릿 무스·피스타치오, 쇼트브레드", p: 120000, img: "https://img.lottehotel.com/cms/asset/2026/12/01/50646/2032-1-1440-din-LTSE.webp" },
+      { n: "스윗가든", d: "파스퇴르 생크림, 멜론·파인애플, 제철 과일, 화이트 스펀지", p: 95000, img: "https://img.lottehotel.com/cms/asset/2026/12/01/50647/2032-2-1440-din-LTSE.webp" },
+      { n: "노엘 케이크", d: "얼그레이 다쿠아즈·무스, 캐러멜·헤이즐넛·밀크잼, 오레오 크림치즈 솔방울", p: 95000, img: "https://img.lottehotel.com/cms/asset/2026/11/27/50345/2009-1440-din-LTSE.webp", crop: [1116, 347, 234, 1440, 810] },
+      { n: "화이트 버블", d: "발로나 화이트 초콜릿 라임 무스, 망고·딸기 쿨리, 푀이테", p: 90000, img: "https://img.lottehotel.com/cms/asset/2026/12/01/50650/2032-5-1440-din-LTSE.webp" },
+    ],
+    period: "사전예약 12월 1일부터 · 판매·픽업 12월 14~25일 (10:00~20:00)",
+    how: "네이버 예약 (상품별 개별 예약) 또는 전화 · **방문 당일·1일 전 취소 시 환불 불가** · **12월 레터링·딜리버리·드라이브 스루 불가** · 방문 시 예약자 성함 확인 · 델리카한스 이용 시 최대 2시간 무료 주차",
+    src: ["nvGL", "npLotte"] },
+  { name: "켄싱턴호텔 여의도", cat: "hotel", place: "서울 영등포구 · 1층 브로드웨이",
+    items: [
+      { n: "산타볼 케이크", d: "붉은 구형, 크림치즈 무스·생딸기·베리", p: 79900 },
+      { n: "부쉬 드 노엘", d: "통나무 모양 롤케이크 3개, 다크 초콜릿", p: 79900 },
+    ],
+    period: "판매 12월 5~31일 (07:00~21:00)",
+    how: "전화 예약 02-6670-7260 (내선 260) · **최소 1일 전 사전 예약**",
+    src: ["oKen", "tpKen"] },
+  { name: "노보텔 앰배서더 서울 강남", cat: "hotel", place: "서울 강남구 · 로비라운지",
+    items: [
+      { n: "크리스마스 위시", d: "선물 상자 모양, 오렌지 블라썸 워터 무스·자몽·라즈베리", p: 80000, img: "https://m.ambatel.com/RES/PRODUCT/202611/MAIN_20261127165756.jpg", crop: [60, 878, 258, 720, 1280] },
+      { n: "윈터 러브 레터", d: "부쉬 드 노엘, 딸기 무스·레드벨벳 롤", p: 79000, img: "https://m.ambatel.com/RES/PRODUCT/202611/MAIN_20261127165756.jpg", crop: [462, 768, 245, 720, 1280] },
+      { n: "스트로베리 타르트", d: "타르트, 브라우니, 딸기", p: 77000, img: "https://m.ambatel.com/RES/PRODUCT/202611/MAIN_20261127165756.jpg", crop: [22, 648, 220, 720, 1280] },
+      { n: "노엘", d: "생크림 케이크, 스펀지·샌드크림·딸기", p: 75000, img: "https://m.ambatel.com/RES/PRODUCT/202611/MAIN_20261127165756.jpg", crop: [326, 522, 235, 720, 1280] },
+    ],
+    period: "사전 예약 12월 1~11일 · 픽업·일반 판매 12월 17~27일",
+    how: "네이버 예약 · **픽업 전용** · 한정 수량 · **픽업 2일 전부터 취소·환불 불가** · 방문 시 로비라운지에서 성함 확인 · 02-531-6612 · 주차 4시간 무료",
+    early: { phases: [
+      { s: "2026-12-01", e: "2026-12-11", min: 10, max: 10, ch: "네이버 사전 예약" },
+      { s: "2026-12-17", e: "2026-12-27", min: 5, max: 5, ch: "일반 판매 구매" },
+    ] },
+    src: ["nvNovo", "oNovo", "etNovo"] },
+  { name: "반얀트리 클럽 앤 스파 서울", cat: "hotel", place: "서울 중구 · 클럽동 로비층 몽상클레르",
+    items: [
+      { n: "노엘 세라비", d: "화이트 초콜릿, 피스타치오, 라즈베리", p: 85000, img: "https://www.banyantreeclub.com/upload_file/offers/of_2026111193024_mobile_2.jpg" },
+      { n: "노엘 후레즈", d: "생크림, 딸기, 바닐라 시트", p: 83000, noEarly: true, img: "https://www.banyantreeclub.com/upload_file/offers/of_2026111193024_mobile_3.jpg" },
+      { n: "르뷔셰", d: "장작 모양, 헤이즐넛, 바닐라 크림, 라즈베리, 슈크레", p: 83000, noEarly: true, img: "https://www.banyantreeclub.com/upload_file/offers/of_2026111193024_mobile_4.jpg" },
+      { n: "샬레", d: "산장 모양, 밤, 향신료, 체리", p: 80000, img: "https://www.banyantreeclub.com/upload_file/offers/of_2026111193024_mobile_5.jpg" },
+    ],
+    period: "온라인 예약 12월 1~13일 · 픽업·일반 판매 12월 12~25일 (09:00~20:00)",
+    how: "네이버 예약 또는 전화 02-2250-8171 · **방문일 3일 전까지 예약 필수** · **취소 시 3일 전까지 전액, 2일 전 50% 환불, 1일 전~당일 환불 불가** · 카드·멤버십 할인 중복 불가",
+    early: { phases: [ { s: "2026-11-27", e: "2026-12-03", min: 20, max: 20, ch: "네이버 예약 (윈터 딜라이트)", note: "**노엘 세라비·샬레만** · 조기 마감 가능" } ] },
+    src: ["nvBanyan", "oBanyan"] },
+  { name: "호텔 나루 서울 엠갤러리", cat: "hotel", place: "서울 마포구 · 마포 에이트",
+    items: [
+      { n: "스노우맨 봉봉", d: "화이트 초콜릿, 봉봉 초콜릿", p: 115000 },
+      { n: "크리스마스 위시 캔들", d: "촛불 모양, 화이트 제누와즈·연유 생크림·딸기", p: 95000 },
+      { n: "시트러스 오너먼트", d: "화이트 제누와즈, 바닐라 빈 생크림, 화이트 초콜릿, 한라봉·오렌지", p: 85000 },
+      { n: "달콤한 나의 집", d: "꿀, 머랭(계란흰자), 레몬 주스", p: 79000 },
+    ],
+    period: "픽업 12월 11~25일",
+    how: "네이버 예약 · 방문 시간은 수령 시간으로 설정 · **다른 프로모션·할인과 중복 불가** · 호텔 G층 마포 에이트 픽업 02-6410-1144 · 유료 발렛 15,000원",
+    early: { phases: [ { s: "2026-11-06", e: "2026-12-04", min: 15, max: 15, ch: "네이버 예약" } ] },
+    src: ["nvNaru", "frNaru", "khNaru"] },
+
+];
+
+// 이동 링크: url = 크리스마스 케이크 전용 페이지(가격·예약), search = 전용 페이지가 없을 때 네이버 검색어, map = 네이버 지도 검색어
+const LINKS = {
+  "서울신라호텔": { url: "https://www.shillahotels.com/ko/theshilla/seoul/offers/eventDetail.do?no=6056", label: "케이크 컬렉션 보기", map: "서울신라호텔" },
+  "워커힐": { naver: "https://map.naver.com/p/search/%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC/place/19878173?c=15.00,0,0,0,dh&placePath=%2Fbooking%3Fbk_query%3D%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%26entry%3Dbmp%26fromPanelNum%3D2%26timestamp%3D202612012029%26locale%3Dko%26svcName%3Dmap_pcv5%26searchText%3D%EC%9B%8C%EC%BB%A4%ED%9E%90%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC", map: "그랜드 워커힐 서울" },
+  "JW 메리어트 호텔 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/237590/items/4646589", url: "https://www.marriott.com/ko/offers/festive-cake-off-262714/seljw-jw-marriott-hotel-seoul", label: "케이크 컬렉션", map: "JW메리어트호텔서울 파티세리" },
+  "JW 메리어트 동대문 스퀘어 서울": { naver: "https://booking.naver.com/booking/6/bizes/69277?area=plt", map: "JW메리어트 동대문스퀘어 서울" },
+  "그랜드 인터컨티넨탈 서울 파르나스": { naver: "https://pcmap.place.naver.com/restaurant/37244455/booking", url: "https://seoul.intercontinental.com/ko/promotion/dining/ykzAyeLqS3uBcj5i4goGbgAAAaHnXpJF", label: "케이크 컬렉션", map: "그랜드 인터컨티넨탈 서울 파르나스 메르카토521" },
+  "웨스틴 서울 파르나스": { naver: "https://pcmap.place.naver.com/restaurant/2055628628/booking", url: "https://www.thewestinseoulparnas.com/kor/offers/dining/0vR7T09ieZWesG3J", label: "케이크 컬렉션", map: "웨스틴 서울 파르나스 에딧" },
+  "시그니엘 서울": { url: "https://www.lottehotel.com/seoul-signiel/ko/offers/dining/ultimate_holidays", label: "홀리데이 케이크 보기", map: "시그니엘 서울 페이스트리 살롱" },
+  "소피텔 앰배서더 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/581865/items/8263869", map: "소피텔 앰배서더 서울 쟈뎅 디베르" },
+  "포시즌스 호텔 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/868336/items/8152998", url: "https://four-seasons-hotel-seoul.myshopify.com/collections/cake-whole", label: "온라인 주문", map: "포시즌스 호텔 서울 컨펙션즈" },
+  "서울드래곤시티": { naver: "https://m.booking.naver.com/booking/6/bizes/224217/items/8209344", map: "서울드래곤시티 알라메종 델리" },
+  "풀만 앰배서더 서울 이스트폴": { naver: "https://m.booking.naver.com/booking/6/bizes/1451265/items/8206861", map: "풀만 앰배서더 서울 이스트폴 카페 소셜" },
+  "앰배서더 서울 풀만": { naver: "https://m.booking.naver.com/booking/6/bizes/706084/items/8236799", url: "https://www.ambatel.com/theambassador/seoul/ko/offersView.do?prod_id=11385&sel_hotel_code=", label: "크리스마스 케이크 보기", map: "앰배서더 서울 풀만 1955 그로서리아" },
+  "르메르디앙 서울 명동": { naver: "https://m.booking.naver.com/booking/6/bizes/794969/items/8165395", url: "https://www.marriott.com/ko/offers/festive-season-edition-off-259573/selmm-le-meridien-seoul-myeongdong", label: "케이크 컬렉션 · 예약", map: "르메르디앙 서울 명동 르물랑" },
+  "웨스틴 조선 서울": { naver: "https://pcmap.place.naver.com/restaurant/558674555/booking", map: "웨스틴 조선 서울 조선델리" },
+  "콘래드 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/172767/items/8231187", map: "콘래드 서울 플레임즈" },
+  "그랜드 하얏트 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/237294/items/8253589", map: "그랜드 하얏트 서울 더 델리" },
+  "더그랜드롯데 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/64600/items/3400439", map: "더그랜드롯데 서울 델리카한스" },
+  "켄싱턴호텔 여의도": { url: "https://kensington.co.kr/hyd/promotion/dining_view?seq=965", label: "크리스마스 케이크 보기", map: "켄싱턴호텔 여의도" },
+  "노보텔 앰배서더 서울 강남": { naver: "https://m.booking.naver.com/booking/6/bizes/180211/items/8269121", url: "https://www.ambatel.com/ko/offer/eventDetail.do?prod_id=11400&sel_hotel_code=", label: "케이크 컬렉션 보기", map: "노보텔 앰배서더 서울 강남 로비라운지" },
+  "반얀트리 클럽 앤 스파 서울": { naver: "https://m.booking.naver.com/booking/6/bizes/445490", url: "https://www.banyantreeclub.com/mobile/offers/view.asp?sort=dining&idx=713", label: "크리스마스 케이크 보기", map: "몽상클레르 반얀트리점" },
+  "호텔 나루 서울 엠갤러리": { naver: "https://m.booking.naver.com/booking/6/bizes/799241/items/8196595", map: "호텔 나루 서울 마포 에이트" },
+  "안토": { naver: "https://pcmap.place.naver.com/restaurant/1203107443/booking", map: "안토 델리" },
+  "조선 팰리스 서울 강남": { naver: "https://m.booking.naver.com/booking/6/bizes/701753/items/8195837", map: "조선 팰리스 조선델리 더 부티크" },
+};
+const naverMap = q => "https://map.naver.com/p/search/" + encodeURIComponent(q);
+const naverSearch = q => "https://search.naver.com/search.naver?query=" + encodeURIComponent(q);
+function linksHTML(v) {
+  const L = LINKS[v.name];
+  if (!L) return "";
+  const btns = [];
+  // 네이버 예약 링크가 있으면 그것만, 없을 때 공식 케이크 페이지(또는 검색) 버튼. 버튼 문구는 한 줄에 들어가도록 6자 이내
+  if (L.naver) btns.push(`<a class="btn primary naver" href="${L.naver}" target="_blank" rel="noopener">네이버 예약 <span aria-hidden="true">↗</span></a>`);
+  else if (L.url) btns.push(`<a class="btn primary" href="${L.url}" target="_blank" rel="noopener" title="${esc(L.label || "공식 페이지")}">공식 페이지 <span aria-hidden="true">↗</span></a>`);
+  else if (L.search) btns.push(`<a class="btn primary alt" href="${naverSearch(L.search)}" target="_blank" rel="noopener" title="공식 케이크 페이지가 없어 네이버 검색 결과로 연결합니다">정보 검색 <span aria-hidden="true">↗</span></a>`);
+  // 호텔 카드는 항상 네이버 지도 버튼 포함 (검색어가 없으면 매장 이름으로 검색)
+  const mapQ = L.map || v.name;
+  if (mapQ) btns.push(`<a class="btn" href="${naverMap(mapQ)}" target="_blank" rel="noopener">${L.store ? "매장 찾기" : "네이버 지도"}</a>`);
+  return `<div class="actions">${btns.join("")}</div>`;
+}
+
+const DEADLINES = [
+  { m: 12, d: 3,  t: "반얀트리 윈터 딜라이트", s: "노엘 세라비·샬레 20% 할인" },
+  { m: 12, d: 4,  t: "워커힐 네이버 예약 할인", s: "제품별 5~10%" },
+  { m: 12, d: 4,  t: "호텔 나루 얼리버드", s: "네이버 예약 15% 할인" },
+  { m: 12, d: 6,  t: "서울드래곤시티 얼리버드", s: "카카오톡 예약 15% 할인" },
+  { m: 12, d: 11, t: "노보텔 강남 사전 예약", s: "네이버 예약 10% 할인" },
+  { m: 12, d: 12, t: "풀만 이스트폴 예약 마감", s: "얼리버드는 수량 소진으로 종료" },
+  { m: 12, d: 13, t: "시그니엘 서울 사전예약", s: "14일부터 판매" },
+  { m: 12, d: 13, t: "반얀트리 서울 온라인 예약", s: "픽업 3일 전까지" },
+  { m: 12, d: 18, t: "앰배서더 서울 풀만 23~25일 수령분", s: "18시 마감" },
+  { m: 12, d: 22, t: "JW 메리어트 서울 예약", s: "네이버 선결제 10% · 수령 3일 전까지" },
+  { m: 12, d: 23, t: "JW 메리어트 동대문 예약", s: "수령 25일까지" },
+];
+
+const won = n => n.toLocaleString("ko-KR") + "원";
+const MENU_LIMIT = 6;
+const openVenues = new Set();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// **문구** → 굵게 (중요 정보 강조)
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+
+// 얼리버드 계산
+const NOW = new Date();
+// D-day·진행 상태는 보는 기기의 오늘 날짜로 계산. 페이지를 띄워 둔 채 자정이 지나면 다시 불러와 갱신
+setTimeout(() => location.reload(), new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() + 1, 0, 0, 5) - NOW);
+const TODAY = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+const toDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const md = s => { const d = toDate(s); return `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, "0")}`; };
+function phaseStatus(ph) {
+  if (ph.soldOut) return "ended"; // 한정 수량 소진 등으로 조기 종료
+  if (ph.e && TODAY > toDate(ph.e)) return "ended";
+  if (ph.s && TODAY < toDate(ph.s)) return "upcoming";
+  return "active";
+}
+const activePhases = v => (v.early?.phases || []).filter(ph => phaseStatus(ph) === "active");
+const isEarlyOn = v => activePhases(v).length > 0;
+// 할인율이 있는 진행 중 단계 가운데 가장 큰 할인
+function bestRatePhase(v) {
+  return activePhases(v).filter(ph => ph.max).sort((a, b) => b.max - a.max)[0] || null;
+}
+const disc = (p, r) => Math.round(p * (1 - r / 100));
+const rateText = ph => ph.amt ? `최대 ${won(ph.amt)} 쿠폰` : ph.upTo ? `최대 ${ph.max}%` : (ph.min && ph.min < ph.max) ? `${ph.min}~${ph.max}%` : `${ph.max}%`;
+// 가격 필터용 실구매가(할인 진행 중이면 최대 할인가)
+function effPrice(v, i, hi = false) {
+  const base = hi ? (i.to ?? i.p) : i.p;
+  if (base == null) return null;
+  const ph = i.noEarly ? null : bestRatePhase(v);
+  return ph ? disc(base, i.er ?? ph.max) : base;
+}
+
+// 메뉴 사진. crop: [x, y, 한 변 길이, 원본 너비, 원본 높이] (원본 px) — 여러 케이크가 한 장에 있는 이미지에서 해당 부분만 정사각형으로 표시
+function cropStyle(i, T) {
+  const [x, y, s, W, H] = i.crop, k = T / s;
+  return `background-image:url('${esc(i.img)}');background-size:${W * k}px ${H * k}px;background-position:-${x * k}px -${y * k}px`;
+}
+function thumbHTML(i) {
+  if (!i.img) return "";
+  const label = `aria-label="${esc(i.n)} 사진 크게 보기"`;
+  if (i.crop) return `<span class="thumb" tabindex="0" role="img" ${label}><span class="ci" style="${cropStyle(i, 40)}"></span><span class="zoom"><span class="ci big" style="${cropStyle(i, 306)}"></span></span></span>`;
+  return `<span class="thumb" tabindex="0" ${label}><img src="${esc(i.img)}" alt="${esc(i.n)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="zoom"><img src="${esc(i.img)}" alt="" referrerpolicy="no-referrer"></span></span>`;
+}
+
+function priceHTML(v, i) {
+  if (i.p == null) return `<div class="pr na">가격 미공개</div>`;
+  const tail = i.to ? `~<br>${won(i.to)}` : i.from ? "~" : "";
+  const ph = i.noEarly ? null : bestRatePhase(v);
+  if (!ph) return `<div class="pr">${won(i.p)}${tail}</div>`;
+  if (i.er) return `<div class="pr"><s>${won(i.p)}${tail}</s><span class="eb">${won(disc(i.p, i.er))}</span><small>얼리버드 ${i.er}%</small></div>`;
+  let sale;
+  if (ph.upTo) sale = `최저 ${won(disc(i.p, ph.max))}`;
+  else if (ph.min && ph.min < ph.max) sale = `${disc(i.p, ph.max).toLocaleString("ko-KR")}~${won(disc(i.p, ph.min))}`;
+  else sale = won(disc(i.p, ph.max));
+  return `<div class="pr"><s>${won(i.p)}${tail}</s><span class="eb">${sale}${i.from && !i.to ? "~" : ""}</span><small>얼리버드 ${rateText(ph)}</small></div>`;
+}
+
+function earlyHTML(v) {
+  const e = v.early;
+  if (!e) return "";
+  if (e.none) return "";
+  const rows = e.phases.map(ph => {
+    const st = phaseStatus(ph);
+    const left = ph.e ? Math.round((toDate(ph.e) - TODAY) / 86400000) : null;
+    const label = st === "ended" ? "종료" : st === "upcoming" ? "예정" : left === null ? "진행 중" : left === 0 ? "D-day" : `D-${left}`;
+    const when = !ph.e ? (ph.s ? `${md(ph.s)} ~ 종료일 미공개` : "종료일 미공개") : ph.s ? `${md(ph.s)} ~ ${md(ph.e)}` : `~ ${md(ph.e)}`;
+    return { st, label, when, ph };
+  });
+  const main = rows.find(r => r.st === "active") || rows.find(r => r.st === "upcoming") || rows[rows.length - 1];
+  const multi = rows.length > 1;
+  const body = rows.map(r => {
+    const tag = multi && r !== main ? ` · ${r.label}` : "";
+    return `<div class="phase ${r.st}"><div class="when"><span class="rate">${rateText(r.ph)}</span><span class="pd">${r.when} · ${esc(r.ph.ch)}${tag}</span>${r.ph.note ? `<small>${fmt(r.ph.note)}</small>` : ""}</div></div>`;
+  }).join("");
+  return `<div class="eb-box"><div class="ttl-row"><div class="ttl">얼리버드 할인</div><span class="st ${main.st}">${main.label}</span></div>${body}</div>`;
+}
+
+
+// 마감 일정
+(() => {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.getElementById("timeline").innerHTML = DEADLINES.map(x => {
+    const day = new Date(2026, x.m - 1, x.d);
+    const diff = Math.round((day - today) / 86400000);
+    const cls = diff < 0 ? "past" : diff <= 5 ? "soon" : "";
+    const dd = diff < 0 ? "종료" : diff === 0 ? "오늘 마감" : `D-${diff}`;
+    return `<div class="dl ${cls}"><div class="date"><small>${x.m}월</small><b>${x.d}</b></div>
+      <div class="what"><b>${esc(x.t)}<span class="dday">${dd}</span></b><span>${esc(x.s)}</span></div></div>`;
+  }).join("");
+})();
+
+
+// 목록
+const state = { cat: "all", q: "", early: false, lo: 0, hi: 0 };
+
+// 가격 슬라이더 (1,000원 단위, 얼리버드 진행 중이면 할인가 기준)
+const PRICES = VENUES.flatMap(v => v.items.flatMap(i => [effPrice(v, i), effPrice(v, i, true)])).filter(p => p != null);
+const P_MIN = Math.floor(Math.min(...PRICES) / 1000) * 1000;
+const P_MAX = Math.ceil(Math.max(...PRICES) / 1000) * 1000;
+state.lo = P_MIN; state.hi = P_MAX;
+const priceOn = () => state.lo > P_MIN || state.hi < P_MAX;
+const inRange = (v, i) => { const a = effPrice(v, i), b = effPrice(v, i, true); return a != null && a <= state.hi && b >= state.lo; };
+
+function render() {
+  let list = VENUES.filter(v => state.cat === "all" || v.cat === state.cat);
+  if (state.early) list = list.filter(isEarlyOn);
+  if (priceOn()) list = list.filter(v => v.items.some(i => inRange(v, i)));
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    list = list.filter(v => (v.name + v.place + v.items.map(i => i.n + i.d).join(" ")).toLowerCase().includes(q));
+  }
+  const tagName = { hotel: "호텔", bakery: "베이커리·카페", mart: "마트·배달앱" };
+  document.getElementById("count").textContent = `${list.length}곳`;
+  document.getElementById("grid").innerHTML = list.length ? list.map(v => `
+    <article class="venue">
+      <div class="venue-head"><h3>${esc(v.name)}</h3><span class="tag ${v.cat}">${tagName[v.cat]}</span></div>
+      <div class="place">${esc(v.place)}${isEarlyOn(v) ? `<span class="eb-flag">얼리버드</span>` : ""}</div>
+      <ul class="items${v.items.length > MENU_LIMIT && !openVenues.has(v.name) ? " folded" : ""}">
+        ${v.items.map((i, idx) => `<li class="${[idx >= MENU_LIMIT ? "more" : "", priceOn() && !inRange(v, i) ? "out" : ""].join(" ").trim()}">
+          ${thumbHTML(i)}
+          <div class="nm">${esc(i.n)}${i.lim ? `<span class="limited">${esc(i.lim)}</span>` : ""}${i.d || i.note ? `<small>${esc([i.d, i.note].filter(Boolean).join(" · "))}</small>` : ""}</div>
+          ${priceHTML(v, i)}
+        </li>`).join("")}
+      </ul>
+      ${v.items.length > MENU_LIMIT ? `<button type="button" class="more-btn" data-venue="${esc(v.name)}" aria-expanded="${openVenues.has(v.name)}">${openVenues.has(v.name) ? "메뉴 접기" : `메뉴 ${v.items.length - MENU_LIMIT}개 더 보기`}</button>` : ""}
+      <dl class="info">
+        ${v.period ? `<div><dt>기간</dt><dd style="margin:0">${fmt(v.period)}</dd></div>` : ""}
+        ${v.how ? `<div><dt>예약</dt><dd style="margin:0">${fmt(v.how)}</dd></div>` : ""}
+      </dl>
+      ${earlyHTML(v)}
+      ${linksHTML(v)}
+    </article>`).join("") : `<div class="empty">조건에 맞는 케이크가 없습니다.</div>`;
+}
+
+// 메뉴가 MENU_LIMIT개를 넘는 매장은 접어서 표시, 버튼으로 펼치기
+document.getElementById("grid").addEventListener("click", e => {
+  const b = e.target.closest(".more-btn");
+  if (!b) return;
+  // 같은 줄(화면상 같은 높이에서 시작하는 카드)의 매장을 함께 펼치거나 접기
+  const card = b.closest(".venue");
+  const peers = [...document.querySelectorAll("#grid .venue")].filter(c => c.offsetTop === card.offsetTop);
+  const names = peers.map(c => c.querySelector(".more-btn")?.dataset.venue).filter(Boolean);
+  const opening = !openVenues.has(b.dataset.venue);
+  names.forEach(n => opening ? openVenues.add(n) : openVenues.delete(n));
+  render();
+});
+document.getElementById("earlyToggle").addEventListener("click", e => {
+  state.early = !state.early; e.currentTarget.setAttribute("aria-pressed", state.early); render();
+});
+document.querySelectorAll(".chip[data-cat]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  state.cat = b.dataset.cat; render();
+}));
+const pfMin = document.getElementById("pfMin"), pfMax = document.getElementById("pfMax");
+// 대부분의 케이크가 낮은 가격대에 몰려 있어 제곱 눈금 사용 (값은 1,000원 단위로 반올림)
+const toPrice = t => Math.round((P_MIN + (P_MAX - P_MIN) * (t / 1000) ** 2) / 1000) * 1000;
+const toPos = p => Math.sqrt((p - P_MIN) / (P_MAX - P_MIN)) * 1000;
+pfMin.value = 0; pfMax.value = 1000;
+const shortWon = p => `${+(p / 10000).toFixed(1)}만`;
+document.getElementById("pfScale").innerHTML = [P_MIN, 50000, 100000, 200000, 300000, P_MAX]
+  .filter((p, i, a) => i === 0 || i === a.length - 1 || (p > P_MIN + 20000 && p < P_MAX - 60000))
+  .map(p => `<span style="left:${toPos(p) / 10}%">${shortWon(p)}</span>`).join("");
+[pfMin, pfMax].forEach(el => el.addEventListener("keydown", e => {
+  // 방향키는 1,000원씩 이동
+  const d = { ArrowRight: 1000, ArrowUp: 1000, ArrowLeft: -1000, ArrowDown: -1000 }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const cur = el === pfMin ? state.lo : state.hi;
+  el.value = toPos(Math.min(P_MAX, Math.max(P_MIN, cur + d)));
+  el.dataset.exact = Math.min(P_MAX, Math.max(P_MIN, cur + d));
+  syncPrice(el); render();
+}));
+function syncPrice(moved) {
+  const val = el => el.dataset.exact ? +el.dataset.exact : toPrice(+el.value);
+  let lo = val(pfMin), hi = val(pfMax);
+  delete pfMin.dataset.exact; delete pfMax.dataset.exact;
+  if (lo > hi) { if (moved === pfMin) lo = hi; else hi = lo; pfMin.value = toPos(lo); pfMax.value = toPos(hi); }
+  state.lo = lo; state.hi = hi;
+  const fill = document.getElementById("pfFill");
+  fill.style.left = toPos(lo) / 10 + "%"; fill.style.right = (100 - toPos(hi) / 10) + "%";
+  // 두 손잡이가 겹치면 마지막으로 움직인 쪽을 위로
+  pfMin.style.zIndex = moved === pfMin ? 2 : 1; pfMax.style.zIndex = moved === pfMin ? 1 : 2;
+  document.getElementById("pfOut").textContent = priceOn() ? `${won(lo)} ~ ${won(hi)}` : "전체";
+  document.getElementById("pfReset").hidden = !priceOn();
+}
+[pfMin, pfMax].forEach(el => el.addEventListener("input", () => { syncPrice(el); render(); }));
+document.getElementById("pfReset").addEventListener("click", () => { pfMin.value = 0; pfMax.value = 1000; syncPrice(pfMax); render(); });
+syncPrice(pfMax);
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+render();
+</script>
+</body>
+</html>
