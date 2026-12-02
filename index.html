@@ -158,9 +158,13 @@
   .shared .sub { margin: 0 0 12px; font-size: 14px; }
   .shared .actions { margin-top: 18px; }
   .shared-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 6px; }
-  .sc { display: flex; flex-direction: column; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: inherit; font: inherit; cursor: pointer; overflow: hidden; transition: transform .15s, box-shadow .15s, border-color .15s; }
-  .sc:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.1); border-color: #d9cfc4; }
-  .sc:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .sc { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; transition: box-shadow .15s, border-color .15s; }
+  .sc:hover { box-shadow: 0 8px 20px rgba(0,0,0,.1); border-color: #d9cfc4; }
+  .sc-main { display: flex; flex-direction: column; flex: 1; text-align: left; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .sc-main:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; border-radius: 12px; }
+  .sc-main:hover .go { color: var(--red); }
+  .shared .sc .actions { margin: 0; padding: 0 12px 12px; gap: 6px; }
+  .sc .actions .btn { flex: 1 1 96px; min-width: 0; font-size: 13px; padding: 8px 6px; border-radius: 8px; }
   .sc .pic { display: block; width: 100%; aspect-ratio: 1; background-color: var(--line); background-repeat: no-repeat; object-fit: cover; }
   .sc .pic.none { display: grid; place-items: center; color: var(--muted); font-size: 13px; }
   .sc .tx { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; flex: 1; }
@@ -862,10 +866,10 @@ function sharedCard(id) {
   const pic = !i.img ? `<span class="pic none">사진 없음</span>`
     : i.crop ? `<span class="pic" style="${cropStyle(i)}"></span>`
     : `<img class="pic" src="${esc(i.img)}" alt="" referrerpolicy="no-referrer" loading="lazy">`;
-  return `<button type="button" class="sc" data-go="${id}" aria-label="${esc(i.n)}, ${esc(v.name)} 메뉴로 이동">
+  return `<div class="sc"><button type="button" class="sc-main" data-go="${id}" aria-label="${esc(i.n)}, ${esc(v.name)} 메뉴로 이동">
     ${pic}
     <span class="tx"><b>${esc(i.n)}</b><span class="vn">${esc(v.name)}</span>${priceHTML(v, i).replace(/^<div/, "<span").replace(/<\/div>$/, "</span>")}<span class="go">호텔 메뉴 보기 →</span></span>
-  </button>`;
+  </button>${linksHTML(v)}</div>`;
 }
 // 공유받은 케이크를 누르면 필터를 풀고 해당 매장 카드로 스크롤, 메뉴 행을 잠시 강조
 function goToCake(id) {
@@ -904,7 +908,7 @@ const sheet = document.getElementById("pickSheet");
 document.addEventListener("click", e => {
   const b = e.target.closest(".like");
   if (b) { e.preventDefault(); togglePick(b.dataset.id, b); return; }
-  const g = e.target.closest(".sc[data-go]");
+  const g = e.target.closest(".sc-main[data-go]");
   if (g) goToCake(g.dataset.go);
 });
 document.getElementById("pickOpen").addEventListener("click", () => { renderSheet(); sheet.showModal(); });
