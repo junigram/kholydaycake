@@ -46,17 +46,6 @@
   h2 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 800; }
   .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
 
-  /* 마감 일정 */
-  .timeline { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
-  .dl { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
-  .dl .date { flex: none; width: 52px; text-align: center; border-radius: 10px; background: var(--red-soft); color: var(--red); padding: 6px 0; font-weight: 800; line-height: 1.15; }
-  .dl .date small { display: block; font-size: 11px; font-weight: 600; }
-  .dl .date b { font-size: 20px; }
-  .dl.soon .date { background: var(--red); color: #fff; }
-  .dl.past { opacity: .45; }
-  .dl .what b { display: block; font-size: 15px; }
-  .dl .what span { font-size: 13px; color: var(--muted); }
-  .dday { display: inline-block; font-size: 11px; font-weight: 700; color: var(--red); margin-left: 4px; }
 
   /* 필터 */
   .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
@@ -199,7 +188,6 @@
 
 <nav class="toc" aria-label="목차">
   <div class="wrap">
-    <a href="#deadline">예약 마감 일정</a>
     <a href="#list">케이크 목록</a>
     <a href="#tips">예약 전 확인 사항</a>
     <a href="#source">유의 사항</a>
@@ -207,12 +195,6 @@
 </nav>
 
 <main class="wrap">
-
-  <section id="deadline">
-    <h2>예약 마감 일정</h2>
-    <p class="sub">사전예약 할인이나 예약 접수가 끝나는 날짜순. 오늘 기준으로 지난 일정은 흐리게 표시합니다.</p>
-    <div class="timeline" id="timeline"></div>
-  </section>
 
   <section id="list">
     <h2>케이크 목록</h2>
@@ -641,20 +623,6 @@ function linksHTML(v) {
   return `<div class="actions">${btns.join("")}</div>`;
 }
 
-const DEADLINES = [
-  { m: 12, d: 3,  t: "반얀트리 윈터 딜라이트", s: "노엘 세라비·샬레 20% 할인" },
-  { m: 12, d: 4,  t: "워커힐 네이버 예약 할인", s: "제품별 5~10%" },
-  { m: 12, d: 4,  t: "호텔 나루 얼리버드", s: "네이버 예약 15% 할인" },
-  { m: 12, d: 6,  t: "서울드래곤시티 얼리버드", s: "카카오톡 예약 15% 할인" },
-  { m: 12, d: 11, t: "노보텔 강남 사전 예약", s: "네이버 예약 10% 할인" },
-  { m: 12, d: 12, t: "풀만 이스트폴 예약 마감", s: "얼리버드는 수량 소진으로 종료" },
-  { m: 12, d: 13, t: "시그니엘 서울 사전예약", s: "14일부터 판매" },
-  { m: 12, d: 13, t: "반얀트리 서울 온라인 예약", s: "픽업 3일 전까지" },
-  { m: 12, d: 18, t: "앰배서더 서울 풀만 23~25일 수령분", s: "18시 마감" },
-  { m: 12, d: 22, t: "JW 메리어트 서울 예약", s: "네이버 선결제 10% · 수령 3일 전까지" },
-  { m: 12, d: 23, t: "JW 메리어트 동대문 예약", s: "수령 25일까지" },
-];
-
 const won = n => n.toLocaleString("ko-KR") + "원";
 const MENU_LIMIT = 6;
 const openVenues = new Set();
@@ -735,21 +703,6 @@ function earlyHTML(v) {
   }).join("");
   return `<div class="eb-box"><div class="ttl-row"><div class="ttl">얼리버드 할인</div><span class="st ${main.st}">${main.label}</span></div>${body}</div>`;
 }
-
-
-// 마감 일정
-(() => {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  document.getElementById("timeline").innerHTML = DEADLINES.map(x => {
-    const day = new Date(2026, x.m - 1, x.d);
-    const diff = Math.round((day - today) / 86400000);
-    const cls = diff < 0 ? "past" : diff <= 5 ? "soon" : "";
-    const dd = diff < 0 ? "종료" : diff === 0 ? "오늘 마감" : `D-${diff}`;
-    return `<div class="dl ${cls}"><div class="date"><small>${x.m}월</small><b>${x.d}</b></div>
-      <div class="what"><b>${esc(x.t)}<span class="dday">${dd}</span></b><span>${esc(x.s)}</span></div></div>`;
-  }).join("");
-})();
 
 
 // 목록
