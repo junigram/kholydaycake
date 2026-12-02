@@ -111,10 +111,10 @@
   /* 메뉴 사진: 행 높이 안의 작은 썸네일, 마우스를 올리거나 탭하면 크게 */
   .thumb { position: relative; flex: none; align-self: center; width: 40px; height: 40px; border-radius: 8px; outline: none; }
   .thumb > img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; display: block; background: var(--line); cursor: zoom-in; }
-  .thumb .zoom { display: none; position: absolute; left: 50px; top: 50%; transform: translateY(-50%); z-index: 30; width: 320px; padding: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.18); pointer-events: none; }
+  .thumb .zoom { display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; width: min(560px, 92vw, 86vh); padding: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.18); pointer-events: none; }
   .thumb .zoom img { width: 100%; height: auto; border-radius: 10px; display: block; }
   .thumb .ci { display: block; width: 40px; height: 40px; border-radius: 8px; background-repeat: no-repeat; background-color: var(--line); cursor: zoom-in; }
-  .thumb .ci.big { width: 306px; height: 306px; border-radius: 10px; cursor: default; }
+  .thumb .ci.big { width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; cursor: default; }
   .thumb:hover .zoom, .thumb:focus .zoom { display: block; }
   .thumb:focus-visible > .ci, .thumb:focus-visible > img { outline: 2px solid var(--red); outline-offset: 2px; }
   .items .pr { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
@@ -687,14 +687,14 @@ function effPrice(v, i, hi = false) {
 }
 
 // 메뉴 사진. crop: [x, y, 한 변 길이, 원본 너비, 원본 높이] (원본 px) — 여러 케이크가 한 장에 있는 이미지에서 해당 부분만 정사각형으로 표시
-function cropStyle(i, T) {
-  const [x, y, s, W, H] = i.crop, k = T / s;
-  return `background-image:url('${esc(i.img)}');background-size:${W * k}px ${H * k}px;background-position:-${x * k}px -${y * k}px`;
+function cropStyle(i) {
+  const [x, y, s, W, H] = i.crop, pct = (a, b) => (b > 0 ? (a / b) * 100 : 0).toFixed(3) + "%";
+  return `background-image:url('${esc(i.img)}');background-size:${((W / s) * 100).toFixed(3)}% auto;background-position:${pct(x, W - s)} ${pct(y, H - s)}`;
 }
 function thumbHTML(i) {
   if (!i.img) return "";
   const label = `aria-label="${esc(i.n)} 사진 크게 보기"`;
-  if (i.crop) return `<span class="thumb" tabindex="0" role="img" ${label}><span class="ci" style="${cropStyle(i, 40)}"></span><span class="zoom"><span class="ci big" style="${cropStyle(i, 306)}"></span></span></span>`;
+  if (i.crop) return `<span class="thumb" tabindex="0" role="img" ${label}><span class="ci" style="${cropStyle(i)}"></span><span class="zoom"><span class="ci big" style="${cropStyle(i)}"></span></span></span>`;
   return `<span class="thumb" tabindex="0" ${label}><img src="${esc(i.img)}" alt="${esc(i.n)}" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span class="zoom"><img src="${esc(i.img)}" alt="" referrerpolicy="no-referrer"></span></span>`;
 }
 
